@@ -1,101 +1,71 @@
 package main
 
 import (
-	"context"
+	"bytes"
 	_ "embed"
 	"fmt"
-	"net"
-	"net/http"
+	"net/url"
 	"os"
 	"os/exec"
-	"os/signal"
 	"path/filepath"
 	"runtime"
-	"syscall"
-	"time"
+	"strings"
 )
 
 //go:embed game.html
 var embeddedGameHTML []byte
 
-const preferredAddr = "127.0.0.1:47193"
-
 func main() {
-	// Bind fixed localhost port so localStorage auto-save persists reliably across runs.
-	// If already running, reuse/open the existing instance cleanly.
-	ln, err := net.Listen("tcp", preferredAddr)
-	alreadyRunning := false
-	var url string
-
+	htmlPath, err := extractOfflineHTML()
 	if err != nil {
-		// Check if an existing instance of Tribunal of Ashes is already listening on preferredAddr
-		if isExistingGameServer(preferredAddr) {
-			alreadyRunning = true
-			url = "http://" + preferredAddr
-		} else {
-			ln, err = net.Listen("tcp", "127.0.0.1:0")
-			if err != nil {
-				os.Exit(1)
-			}
-			url = "http://" + ln.Addr().String()
-		}
-	} else {
-		url = "http://" + ln.Addr().String()
+		os.Exit(1)
 	}
 
-	var srv *http.Server
-	if !alreadyRunning {
-		mux := http.NewServeMux()
-		mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			w.Header().Set("Cache-Control", "no-store")
-			_, _ = w.Write(embeddedGameHTML)
-		})
-		mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
-			w.Header().Set("Content-Type", "text/plain")
-			_, _ = w.Write([]byte("tribunal-of-ashes-ok"))
-		})
-
-		srv = &http.Server{Handler: mux}
-		go func() {
-			_ = srv.Serve(ln)
-		}()
-	}
-
-	// Launch standalone native-style desktop window (no browser tabs/address bar)
-	cmd, isolatedApp := launchStandaloneWindow(url)
-
-	if alreadyRunning {
-		// Existing instance serves the game; exit launcher cleanly.
+	if runtime.GOOS == "windows" {
+		launchWindowsOffline(htmlPath)
 		return
 	}
 
-	if cmd != nil && isolatedApp {
-		// Wait until player closes the game window, then shut down cleanly.
-		_ = cmd.Wait()
-		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
-		defer cancel()
-		_ = srv.Shutdown(ctx)
-		return
-	}
-
-	// Fallback: wait for interrupt if opened in user's shared browser
-	sigCh := make(chan os.Signal, 1)
-	signal.Notify(sigCh, os.Interrupt, syscall.SIGTERM)
-	<-sigCh
-	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
-	defer cancel()
-	_ = srv.Shutdown(ctx)
+	fmt.Printf("Extracted offline game to %s\n", htmlPath)
 }
 
-func isExistingGameServer(addr string) bool {
-	client := &http.Client{Timeout: 300 * time.Millisecond}
-	resp, err := client.Get("http://" + addr + "/health")
-	if err != nil {
-		return false
+func extractOfflineHTML() (string, error) {
+	dirs := []string{}
+	if localApp := os.Getenv("LOCALAPPDATA"); localApp != "" {
+		dirs = append(dirs, filepath.Join(localApp, "TribunalOfAshes"))
 	}
-	defer resp.Body.Close()
-	return resp.StatusCode == http.StatusOK
+	if cfgDir, err := os.UserConfigDir(); err == nil && cfgDir != "" {
+		dirs = append(dirs, filepath.Join(cfgDir, "TribunalOfAshes"))
+	}
+	dirs = append(dirs, filepath.Join(os.TempDir(), "TribunalOfAshes"))
+
+	var lastErr error
+	for _, dir := range dirs {
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			lastErr = err
+			continue
+		}
+		target := filepath.Join(dir, "Tribunal-of-Ashes.html")
+		// Avoid rewriting if identical content already exists on disk
+		if existing, err := os.ReadFile(target); err == nil && bytes.Equal(existing, embeddedGameHTML) {
+			return target, nil
+		}
+		if err := os.WriteFile(target, embeddedGameHTML, 0o644); err != nil {
+			lastErr = err
+			continue
+		}
+		return target, nil
+	}
+	return "", lastErr
+}
+
+func toFileURI(localPath string) string {
+	slashed := filepath.ToSlash(localPath)
+	if !strings.HasPrefix(slashed, "/") {
+		slashed = "/" + slashed
+	}
+	u := &url.URL{Path: slashed}
+	return "file://" + u.EscapedPath()
 }
 
 func findWindowsChromium() string {
@@ -104,25 +74,14 @@ func findWindowsChromium() string {
 	pf86 := os.Getenv("ProgramFiles(x86)")
 	localApp := os.Getenv("LOCALAPPDATA")
 
-	if pf86 != "" {
+	for _, base := range []string{pf86, pf, localApp} {
+		if base == "" {
+			continue
+		}
 		candidates = append(candidates,
-			filepath.Join(pf86, "Microsoft", "Edge", "Application", "msedge.exe"),
-			filepath.Join(pf86, "Google", "Chrome", "Application", "chrome.exe"),
-			filepath.Join(pf86, "BraveSoftware", "Brave-Browser", "Application", "brave.exe"),
-		)
-	}
-	if pf != "" {
-		candidates = append(candidates,
-			filepath.Join(pf, "Microsoft", "Edge", "Application", "msedge.exe"),
-			filepath.Join(pf, "Google", "Chrome", "Application", "chrome.exe"),
-			filepath.Join(pf, "BraveSoftware", "Brave-Browser", "Application", "brave.exe"),
-		)
-	}
-	if localApp != "" {
-		candidates = append(candidates,
-			filepath.Join(localApp, "Microsoft", "Edge", "Application", "msedge.exe"),
-			filepath.Join(localApp, "Google", "Chrome", "Application", "chrome.exe"),
-			filepath.Join(localApp, "BraveSoftware", "Brave-Browser", "Application", "brave.exe"),
+			filepath.Join(base, "Microsoft", "Edge", "Application", "msedge.exe"),
+			filepath.Join(base, "Google", "Chrome", "Application", "chrome.exe"),
+			filepath.Join(base, "BraveSoftware", "Brave-Browser", "Application", "brave.exe"),
 		)
 	}
 
@@ -139,44 +98,28 @@ func findWindowsChromium() string {
 	return ""
 }
 
-func getProfileDir() string {
-	base := os.Getenv("LOCALAPPDATA")
-	if base == "" {
-		if d, err := os.UserConfigDir(); err == nil {
-			base = d
-		} else {
-			base = os.TempDir()
+func launchWindowsOffline(htmlPath string) {
+	fileURI := toFileURI(htmlPath)
+
+	// 1. Open directly in standalone desktop app window (NO server, NO port, NO browser tabs)
+	if browser := findWindowsChromium(); browser != "" {
+		cmd := exec.Command(
+			browser,
+			"--app="+fileURI,
+			"--window-size=1360,820",
+			"--no-first-run",
+			"--no-default-browser-check",
+		)
+		if err := cmd.Start(); err == nil {
+			return
 		}
 	}
-	dir := filepath.Join(base, "TribunalOfAshes", "Profile")
-	_ = os.MkdirAll(dir, 0o755)
-	return dir
-}
 
-func launchStandaloneWindow(url string) (*exec.Cmd, bool) {
-	if runtime.GOOS == "windows" {
-		if browser := findWindowsChromium(); browser != "" {
-			profileDir := getProfileDir()
-			cmd := exec.Command(
-				browser,
-				fmt.Sprintf("--app=%s", url),
-				fmt.Sprintf("--user-data-dir=%s", profileDir),
-				"--window-size=1360,820",
-				"--no-first-run",
-				"--no-default-browser-check",
-				"--disable-extensions",
-			)
-			if err := cmd.Start(); err == nil {
-				return cmd, true
-			}
-		}
-		// Fallback to default Windows browser
-		cmd := exec.Command("rundll32", "url.dll,FileProtocolHandler", url)
-		_ = cmd.Start()
-		return cmd, false
+	// 2. Fallback: Windows native file association (default browser, direct file://)
+	if err := exec.Command("rundll32", "url.dll,FileProtocolHandler", htmlPath).Start(); err == nil {
+		return
 	}
 
-	// Non-Windows fallback (for local testing on Linux/macOS)
-	fmt.Printf("Tribunal of Ashes running offline at %s\n", url)
-	return nil, false
+	// 3. Final fallback: shell start
+	_ = exec.Command("cmd", "/c", "start", "", htmlPath).Start()
 }

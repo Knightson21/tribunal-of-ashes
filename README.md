@@ -2,13 +2,13 @@
 
 A fast-paced 2D tactical RPG prototype built with HTML5 Canvas, modular JavaScript, and a dark-warm volcanic tactical UI (`#171717`, `#FFF9F0`, `#087653`, `#F28C28`, `#C5A45D`).
 
-## Play Offline on Windows (`.exe`)
+## Play Offline on Windows (`.exe` — 100% Tanpa Server)
 
-1. Download **`dist/Tribunal-of-Ashes.exe`** (or from the **Releases** tab) — a single ~6 MB standalone offline Windows executable with the entire game embedded inside.
-2. Double-click **`Tribunal-of-Ashes.exe`** — no installation, no internet connection, and no browser tabs required.
+1. Download **`dist/Tribunal-of-Ashes.exe`** (or from the **Releases** tab) — a single ~2 MB standalone offline Windows executable with the entire game embedded inside (**zero HTTP server, zero TCP ports, zero internet required**).
+2. Double-click **`Tribunal-of-Ashes.exe`** — it extracts the embedded offline build to `%LOCALAPPDATA%\TribunalOfAshes\Tribunal-of-Ashes.html` and launches a clean standalone desktop window directly via `file://`.
 3. Progress (16 villagers, class assignments, Candidate Charisma scores, and current battle turn) auto-saves locally on your PC.
 
-> Alternative: Open `dist/Tribunal-of-Ashes-Offline.html` directly in any modern browser offline.
+> Alternative: Double-click `dist/Tribunal-of-Ashes-Offline.html` directly in Microsoft Edge, Chrome, Firefox, or Brave (100% offline, no server).
 
 ## Core Features
 
