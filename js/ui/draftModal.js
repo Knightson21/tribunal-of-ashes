@@ -10,6 +10,7 @@ import {
   REQUIRED_PER_CLASS
 } from '../data/rosterAndClasses.js';
 import { STAGES } from '../data/stages.js';
+import { renderPortraitSVG } from './portraits.js';
 
 export class DraftModalController {
   constructor(store, onStartBattle) {
@@ -164,13 +165,16 @@ export class DraftModalController {
               <div class="villager-row ${v.isLeader ? 'is-leader' : ''} ${
               !v.classId ? 'unassigned' : ''
             }">
-                <div class="villager-info">
-                  <div class="villager-name-line">
-                    <span>${v.name}</span>
-                    ${v.isLeader ? `<span class="leader-crown-pill">CANDIDATE</span>` : ''}
-                    ${statusBadge}
+                <div class="villager-info villager-info-flex">
+                  ${renderPortraitSVG(v, 32)}
+                  <div style="min-width:0;">
+                    <div class="villager-name-line">
+                      <span>${v.name}</span>
+                      ${v.isLeader ? `<span class="leader-crown-pill">CANDIDATE</span>` : ''}
+                      ${statusBadge}
+                    </div>
+                    <div class="villager-trait">${subline}</div>
                   </div>
-                  <div class="villager-trait">${subline}</div>
                 </div>
                 <select class="draft-select ${!v.classId ? 'missing' : ''}" data-role="class-select" data-villager-id="${
               v.id

@@ -4,6 +4,7 @@
 
 import { CANDIDATE_AURAS } from '../data/rosterAndClasses.js';
 import { GRID_COLS, GRID_ROWS, STAGES, TERRAIN } from '../data/stages.js';
+import { sfxEngine } from './sfxEngine.js';
 
 export function tileKey(x, y) {
   return `${x},${y}`;
@@ -456,6 +457,7 @@ export class TacticalEngine {
     b.pendingMove = null;
     b.skillArmed = false;
     b.forecast = null;
+    sfxEngine.select();
 
     if (unit.team === 'player' && !unit.acted) {
       b.reachableMap = computeReachableTiles(b, unit);
@@ -668,6 +670,7 @@ export class TacticalEngine {
     if (!b.pendingMove && !clickedUnit && b.reachableMap.has(tileKey(x, y))) {
       const node = b.reachableMap.get(tileKey(x, y));
       this.busy = true;
+      sfxEngine.move();
       await this.renderer.animateMove(sel, node.path, this.getSpeedMult());
       const originX = sel.x;
       const originY = sel.y;
@@ -696,8 +699,6 @@ export class TacticalEngine {
       b.forecast = null;
       this.busy = false;
 
-      // Turbo convenience: if no valid enemy/support targets exist from this tile AND not Warden with ready skill,
-      // keep action bar open (or allow one-click Wait / Undo so player never loses control)
       this.store.notify();
       return;
     }
@@ -719,6 +720,7 @@ export class TacticalEngine {
     this.store.notify();
 
     if (movePath && movePath.length > 1) {
+      sfxEngine.move();
       await this.renderer.animateMove(attacker, movePath, this.getSpeedMult());
       attacker.x = atkPos.x;
       attacker.y = atkPos.y;
@@ -740,13 +742,20 @@ export class TacticalEngine {
     const didCrit = didHit && Math.random() * 100 <= forecast.critChance;
     const dealt = didHit ? (didCrit ? Math.round(forecast.damage * 1.55) : forecast.damage) : 0;
 
+    const isRanged = attacker.weaponType === 'magic' || attacker.maxRange >= 2;
+    if (attacker.weaponType === 'magic') sfxEngine.magic(skillActive);
+    else if (attacker.maxRange >= 2) sfxEngine.bow();
+    else sfxEngine.slash(didCrit);
+
     await this.renderer.animateLunge(
       attacker,
       defender,
-      attacker.weaponType === 'magic' || attacker.maxRange >= 2,
+      isRanged,
       skillActive,
       this.getSpeedMult()
     );
+
+    const strikeAngle = Math.atan2(defender.y - attacker.y, defender.x - attacker.x);
 
     if (!didHit) {
       this.renderer.spawnPopup(defender.x, defender.y, 'MISS', '#DCD2C0');
@@ -756,6 +765,21 @@ export class TacticalEngine {
       );
     } else {
       defender.hp = Math.max(0, defender.hp - dealt);
+      this.renderer.triggerHitFlash(defender);
+      if (attacker.weaponType === 'magic') {
+        this.renderer.spawnShockwave(defender.x, defender.y, '#F28C28', skillActive ? 1.35 : 0.78);
+      } else if (!isRanged) {
+        this.renderer.spawnSlash(
+          defender.x,
+          defender.y,
+          strikeAngle,
+          didCrit ? '#F28C28' : skillActive ? '#E0C482' : '#FFF9F0',
+          didCrit
+        );
+      }
+      if (didCrit) {
+        this.renderer.spawnShockwave(defender.x, defender.y, '#F28C28', 0.95);
+      }
       this.renderer.spawnImpact(defender.x, defender.y, didCrit ? '#F28C28' : '#FFF9F0', didCrit);
       this.renderer.spawnPopup(
         defender.x,
@@ -764,8 +788,8 @@ export class TacticalEngine {
         didCrit ? '#F28C28' : '#FFF9F0',
         didCrit
       );
-      if (didCrit) this.renderer.triggerShake(7);
-      else this.renderer.triggerShake(3);
+      if (didCrit) this.renderer.triggerShake(8);
+      else this.renderer.triggerShake(3.5);
 
       const skillNote = skillActive ? ` [${attacker.skill.name}]` : '';
       this.store.addLog(
@@ -781,8 +805,12 @@ export class TacticalEngine {
 
       // Knockback resolution
       if (forecast.knockbackInfo && defender.hp > 0) {
+        sfxEngine.knockback();
         if (forecast.knockbackInfo.blocked) {
           defender.hp = Math.max(0, defender.hp - forecast.knockbackInfo.crashDmg);
+          this.renderer.triggerHitFlash(defender);
+          this.renderer.spawnKnockbackDust(defender.x, defender.y);
+          this.renderer.triggerShake(6);
           this.renderer.spawnPopup(
             defender.x,
             defender.y - 0.4,
@@ -791,6 +819,7 @@ export class TacticalEngine {
           );
           this.store.addLog(`${defender.name} slams into cover for 4 crash DMG!`, attacker.team);
         } else {
+          this.renderer.spawnKnockbackDust(defender.x, defender.y);
           const kbPath = [
             { x: defender.x, y: defender.y },
             { x: forecast.knockbackInfo.toX, y: forecast.knockbackInfo.toY }
@@ -800,15 +829,18 @@ export class TacticalEngine {
           defender.y = forecast.knockbackInfo.toY;
           defender.renderX = defender.x;
           defender.renderY = defender.y;
+          this.renderer.spawnKnockbackDust(defender.x, defender.y);
           this.renderer.spawnPopup(defender.x, defender.y - 0.35, 'KNOCKBACK', '#C5A45D');
         }
       }
 
       // Pyromancer splash damage
       if (forecast.splashTargets.length > 0) {
+        this.renderer.spawnShockwave(defender.x, defender.y, '#F28C28', 1.55);
         for (const sp of forecast.splashTargets) {
           if (!sp.unit.alive) continue;
           sp.unit.hp = Math.max(0, sp.unit.hp - sp.dmg);
+          this.renderer.triggerHitFlash(sp.unit);
           this.renderer.spawnImpact(sp.unit.x, sp.unit.y, '#F28C28', false);
           this.renderer.spawnPopup(sp.unit.x, sp.unit.y, `-${sp.dmg}`, '#F28C28');
           if (sp.unit.hp <= 0) {
@@ -820,6 +852,7 @@ export class TacticalEngine {
 
     // Check defender defeat
     if (defender.hp <= 0) {
+      sfxEngine.defeat();
       this.handleUnitDefeated(defender, attacker);
     } else if (forecast.canCounter) {
       // Counterattack!
@@ -827,24 +860,35 @@ export class TacticalEngine {
       const dEff = getEffectiveStats(b, defender, defender.x, defender.y);
       if (distAfter >= dEff.minRange && distAfter <= dEff.maxRange) {
         await this.sleep(160);
+        const counterRanged = defender.weaponType === 'magic' || defender.maxRange >= 2;
+        if (defender.weaponType === 'magic') sfxEngine.magic(false);
+        else if (defender.maxRange >= 2) sfxEngine.bow();
+        else sfxEngine.slash(false);
+
         await this.renderer.animateLunge(
           defender,
           attacker,
-          defender.weaponType === 'magic' || defender.maxRange >= 2,
+          counterRanged,
           false,
           this.getSpeedMult()
         );
         const cHit = Math.random() * 100 <= forecast.counterHit;
         if (cHit) {
           attacker.hp = Math.max(0, attacker.hp - forecast.counterDamage);
+          this.renderer.triggerHitFlash(attacker);
+          if (!counterRanged) {
+            const cAngle = Math.atan2(attacker.y - defender.y, attacker.x - defender.x);
+            this.renderer.spawnSlash(attacker.x, attacker.y, cAngle, '#FFAE66', false);
+          }
           this.renderer.spawnImpact(attacker.x, attacker.y, '#F28C28', false);
           this.renderer.spawnPopup(attacker.x, attacker.y, `-${forecast.counterDamage}`, '#FFAE66');
-          this.renderer.triggerShake(3);
+          this.renderer.triggerShake(3.5);
           this.store.addLog(
             `${defender.name} counters ${attacker.name} for ${forecast.counterDamage} DMG.`,
             defender.team
           );
           if (attacker.hp <= 0) {
+            sfxEngine.defeat();
             this.handleUnitDefeated(attacker, defender);
           }
         } else {
@@ -1208,6 +1252,8 @@ export class TacticalEngine {
       b.isOvertime = true;
       b.overtimeTurns += 1;
       this.igniteOvertimeRing(b);
+      sfxEngine.overtime();
+      this.renderer.triggerShake(6);
       this.store.addLog(
         `ASHFALL OVERTIME +${b.overtimeTurns}: Caldera ash ignites outer tiles! All fighters gain +3 ATK & +15% CRIT!`,
         'overtime'
@@ -1291,10 +1337,13 @@ export class TacticalEngine {
     if (!b) return;
 
     if (!victory) {
+      sfxEngine.defeat();
       state.phase = 'DEFEAT';
       this.store.notify();
       return;
     }
+
+    sfxEngine.victory();
 
     // Speed bonus Charisma to surviving leaders if cleared within turn limit!
     if (!b.isOvertime) {

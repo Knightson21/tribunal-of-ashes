@@ -109,6 +109,9 @@ function bootstrap() {
     } else if (key === 'a') {
       ev.preventDefault();
       gameStore.toggleShowAuras();
+    } else if (key === 'm') {
+      ev.preventDefault();
+      gameStore.toggleSfx();
     } else if (key === '1') {
       if (state.settings.speed !== 1) gameStore.toggleSpeed();
     } else if (key === '2') {

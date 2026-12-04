@@ -50,7 +50,8 @@ class GameStateStore {
       settings: {
         speed: 1, // 1 or 2
         autoAdvance: true,
-        showAuras: true
+        showAuras: true,
+        sfxEnabled: true
       },
       battle: null
     };
@@ -441,6 +442,11 @@ class GameStateStore {
 
   toggleShowAuras() {
     this.state.settings.showAuras = !this.state.settings.showAuras;
+    this.notify();
+  }
+
+  toggleSfx() {
+    this.state.settings.sfxEnabled = this.state.settings.sfxEnabled === false;
     this.notify();
   }
 

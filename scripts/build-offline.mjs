@@ -18,6 +18,8 @@ const DIST = path.join(ROOT, 'dist');
 const MODULE_ORDER = [
   'js/data/rosterAndClasses.js',
   'js/data/stages.js',
+  'js/engine/sfxEngine.js',
+  'js/ui/portraits.js',
   'js/state/gameState.js',
   'js/engine/tacticalEngine.js',
   'js/engine/canvasRenderer.js',

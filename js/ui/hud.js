@@ -6,6 +6,8 @@
 import { CANDIDATE_AURAS } from '../data/rosterAndClasses.js';
 import { STAGES, TERRAIN } from '../data/stages.js';
 import { computeAuraBuffsAt, getEffectiveStats, getUnitAt } from '../engine/tacticalEngine.js';
+import { sfxEngine } from '../engine/sfxEngine.js';
+import { renderPortraitSVG } from './portraits.js';
 
 export class HudController {
   constructor(store, engine) {
@@ -25,6 +27,7 @@ export class HudController {
     this.btnSpeed = document.getElementById('btn-speed');
     this.btnAutoAdvance = document.getElementById('btn-auto-advance');
     this.btnAuras = document.getElementById('btn-auras');
+    this.btnSfx = document.getElementById('btn-sfx');
     this.btnOpenDraft = document.getElementById('btn-open-draft');
     this.btnEndTurn = document.getElementById('btn-end-turn');
 
@@ -59,6 +62,9 @@ export class HudController {
     this.btnSpeed.addEventListener('click', () => this.store.toggleSpeed());
     this.btnAutoAdvance.addEventListener('click', () => this.store.toggleAutoAdvance());
     this.btnAuras.addEventListener('click', () => this.store.toggleShowAuras());
+    if (this.btnSfx) {
+      this.btnSfx.addEventListener('click', () => this.store.toggleSfx());
+    }
     this.btnOpenDraft.addEventListener('click', () => {
       const state = this.store.getState();
       if (state.phase === 'BATTLE') {
@@ -95,10 +101,16 @@ export class HudController {
     const b = state.battle;
 
     // Turbo control toggles
+    const sfxOn = state.settings.sfxEnabled !== false;
+    sfxEngine.setEnabled(sfxOn);
     this.btnSpeed.textContent = `${state.settings.speed}x`;
     this.btnSpeed.classList.toggle('active', state.settings.speed === 2);
     this.btnAutoAdvance.classList.toggle('active', state.settings.autoAdvance);
     this.btnAuras.classList.toggle('active', state.settings.showAuras);
+    if (this.btnSfx) {
+      this.btnSfx.classList.toggle('active', sfxOn);
+      this.btnSfx.textContent = sfxOn ? 'SFX' : 'Muted';
+    }
 
     // Roster health & live turn readiness summary
     const healthy = state.roster.filter((v) => v.status === 'READY').length;
@@ -159,22 +171,28 @@ export class HudController {
         const isLeading = rankIdx === 0 && score.total > 0;
         const isDown = unit && !unit.alive;
 
+        const portraitHtml = renderPortraitSVG(unit || leader, 36);
+
         return `
           <div class="candidate-card ${isLeading ? 'leading' : ''} ${
           isDown ? 'injured' : ''
         }" data-leader-id="${leader.id}">
-            <div class="candidate-top">
-              <div class="candidate-identity">
-                <span class="leader-dot" style="background:${aura.color}"></span>
-                <span class="candidate-name">${leader.name}${
+            <div class="candidate-row-flex">
+              ${portraitHtml}
+              <div class="candidate-body-col">
+                <div class="candidate-top">
+                  <div class="candidate-identity">
+                    <span class="candidate-name">${leader.name}${
           isLeading ? '<span class="candidate-rank-crown">★</span>' : ''
         }</span>
+                  </div>
+                  <span class="charisma-score">${score.total} CHA</span>
+                </div>
+                <div class="candidate-meta">
+                  <span>${unit ? unit.className : leader.classId || 'Unassigned'}</span>
+                  <span>${hpStr}</span>
+                </div>
               </div>
-              <span class="charisma-score">${score.total} CHA</span>
-            </div>
-            <div class="candidate-meta">
-              <span>${unit ? unit.className : leader.classId || 'Unassigned'}</span>
-              <span>${hpStr}</span>
             </div>
             <div class="candidate-aura-line">
               <strong>${aura.name}:</strong> ${aura.short}
@@ -278,11 +296,14 @@ export class HudController {
     this.elUnitInspector.innerHTML = `
       <div class="unit-card ${cardType}">
         <div class="unit-header-row">
-          <div>
-            <div class="unit-name">${unit.name}</div>
-            <div class="unit-role">${unit.className} · ${
+          <div class="unit-header-identity">
+            ${renderPortraitSVG(unit, 46)}
+            <div style="min-width:0;">
+              <div class="unit-name">${unit.name}</div>
+              <div class="unit-role">${unit.className} · ${
       unit.weaponType === 'magic' ? 'Magic' : 'Physical'
     } · Rng ${eff.minRange}${eff.maxRange > eff.minRange ? `–${eff.maxRange}` : ''}</div>
+            </div>
           </div>
           <span class="mini-pill ${unit.acted ? '' : 'emerald'}">${
       unit.team === 'enemy' ? (unit.isBoss ? 'BOSS' : 'FOE') : unit.acted ? 'ACTED' : 'READY'
@@ -370,9 +391,9 @@ export class HudController {
       this.elCombatForecast.innerHTML = `
         <div class="forecast-card">
           <div class="forecast-versus">
-            <div class="forecast-side"><div class="forecast-unit-name">${f.actor.name}</div></div>
+            <div class="forecast-side forecast-side-flex">${renderPortraitSVG(f.actor, 28)}<div class="forecast-unit-name">${f.actor.name}</div></div>
             <div class="forecast-vs-badge">${f.skillName}</div>
-            <div class="forecast-side right"><div class="forecast-unit-name">${f.target.name}</div></div>
+            <div class="forecast-side right forecast-side-flex right">${renderPortraitSVG(f.target, 28)}<div class="forecast-unit-name">${f.target.name}</div></div>
           </div>
           ${details}
         </div>
@@ -405,18 +426,24 @@ export class HudController {
     this.elCombatForecast.innerHTML = `
       <div class="forecast-card">
         <div class="forecast-versus">
-          <div class="forecast-side">
-            <div class="forecast-unit-name">${f.attacker.name}</div>
-            <div class="forecast-hp-proj">HP ${f.attacker.hp} → <span class="${
+          <div class="forecast-side forecast-side-flex">
+            ${renderPortraitSVG(f.attacker, 30)}
+            <div style="min-width:0;">
+              <div class="forecast-unit-name">${f.attacker.name}</div>
+              <div class="forecast-hp-proj">HP ${f.attacker.hp} → <span class="${
       f.attackerAfterHp === 0 ? 'lethal' : ''
     }">${f.attackerAfterHp}</span></div>
+            </div>
           </div>
           <div class="forecast-vs-badge">VS</div>
-          <div class="forecast-side right">
-            <div class="forecast-unit-name">${f.defender.name}</div>
-            <div class="forecast-hp-proj">HP ${f.defender.hp} → <span class="${
+          <div class="forecast-side right forecast-side-flex right">
+            ${renderPortraitSVG(f.defender, 30)}
+            <div style="min-width:0;">
+              <div class="forecast-unit-name">${f.defender.name}</div>
+              <div class="forecast-hp-proj">HP ${f.defender.hp} → <span class="${
       f.defenderAfterHp === 0 ? 'lethal' : ''
     }">${f.defenderAfterHp === 0 ? 'KO!' : f.defenderAfterHp}</span></div>
+            </div>
           </div>
         </div>
 

@@ -4,6 +4,7 @@
 
 import { CLASSES } from '../data/rosterAndClasses.js';
 import { STAGES } from '../data/stages.js';
+import { renderPortraitSVG } from './portraits.js';
 
 export class OutcomeModalController {
   constructor(store, onNextStage, onRetryStage, onNewCampaign) {
@@ -154,10 +155,15 @@ export class OutcomeModalController {
 
     this.elBody.innerHTML = `
       <div class="coronation-hero">
-        <div class="coronation-kicker">The Fate of Desa Kora · ${champion.score.total} Total Charisma</div>
-        <h3 class="coronation-winner-name">${champion.leader.name} Ascends</h3>
-        <p class="coronation-narrative">${champion.aura.endingSummary}</p>
-        <p class="coronation-narrative" style="margin-top:8px; color:var(--gold-bright);">${villageFate}</p>
+        <div class="coronation-hero-flex">
+          ${renderPortraitSVG(champion.leader, 84)}
+          <div>
+            <div class="coronation-kicker">The Fate of Desa Kora · ${champion.score.total} Total Charisma</div>
+            <h3 class="coronation-winner-name">${champion.leader.name} Ascends</h3>
+            <p class="coronation-narrative">${champion.aura.endingSummary}</p>
+            <p class="coronation-narrative" style="margin-top:8px; color:var(--gold-bright);">${villageFate}</p>
+          </div>
+        </div>
       </div>
 
       <div>
