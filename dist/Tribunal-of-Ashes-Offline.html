@@ -1,0 +1,6136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tribunal of Ashes — Fire Emblem Turbo</title>
+  <meta name="description" content="Tribunal of Ashes: A fast-paced 2D tactical RPG where 4 Candidate Leaders and 16 villagers of Desa Kora battle for survival and the chieftainship." />
+
+  <style>
+/* ==========================================================================
+   Tribunal of Ashes — Dark-Warm Tactical UI Stylesheet
+   Palette:
+     Deep Charcoal : #171717
+     Warm Cream    : #FFF9F0
+     Emerald       : #087653
+     Warm Orange   : #F28C28
+     Muted Gold    : #C5A45D
+   ========================================================================== */
+
+:root {
+  --bg-deep: #171717;
+  --bg-surface: #1e1c1a;
+  --bg-elevated: #272420;
+  --bg-inset: #131210;
+
+  --cream: #fff9f0;
+  --cream-soft: #dcd2c0;
+  --cream-muted: #988e7e;
+
+  --emerald: #087653;
+  --emerald-bright: #0fa373;
+  --emerald-dim: rgba(8, 118, 83, 0.22);
+
+  --orange: #f28c28;
+  --orange-hot: #e35d25;
+  --orange-dim: rgba(242, 140, 40, 0.18);
+
+  --gold: #c5a45d;
+  --gold-bright: #e0c482;
+  --gold-dim: rgba(197, 164, 93, 0.16);
+
+  --danger: #d94b3d;
+  --danger-dim: rgba(217, 75, 61, 0.2);
+
+  --border-subtle: rgba(255, 249, 240, 0.09);
+  --border-gold: rgba(197, 164, 93, 0.34);
+  --border-strong: rgba(255, 249, 240, 0.18);
+
+  --font-display: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-panel: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: var(--bg-deep);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(197, 164, 93, 0.06), transparent 52%),
+    radial-gradient(ellipse at 82% 100%, rgba(242, 140, 40, 0.05), transparent 48%),
+    linear-gradient(180deg, #191816 0%, #141311 100%);
+}
+
+button,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.muted {
+  color: var(--cream-muted);
+}
+
+/* ==========================================================================
+   App Shell & Top Bar
+   ========================================================================== */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 18px;
+  background: linear-gradient(180deg, #211f1c 0%, #191715 100%);
+  border-bottom: 1px solid var(--border-gold);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  z-index: 20;
+  flex-shrink: 0;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.brand-emblem {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-gold);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.game-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.game-subtitle {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.stage-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 5px 12px;
+  min-width: 0;
+  flex: 1;
+  max-width: 470px;
+}
+
+.stage-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-right: 10px;
+  border-right: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.stage-num {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  background: var(--gold-dim);
+  padding: 2px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.stage-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  color: var(--cream);
+  white-space: nowrap;
+}
+
+.objective-text {
+  font-size: 11.5px;
+  color: var(--cream-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.turn-controls-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.turn-tracker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.turn-label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--cream-muted);
+  font-weight: 700;
+}
+
+.turn-value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--cream);
+  white-space: nowrap;
+}
+
+.turn-tracker.overtime {
+  border-color: var(--orange);
+  background: rgba(242, 140, 40, 0.14);
+}
+
+.overtime-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--orange);
+  color: #171717;
+  animation: pulseEmber 1.4s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+@keyframes pulseEmber {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+.phase-indicator {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.phase-indicator.player {
+  background: var(--emerald-dim);
+  border-color: rgba(15, 163, 115, 0.5);
+  color: #7ee3bd;
+}
+
+.phase-indicator.enemy {
+  background: var(--orange-dim);
+  border-color: rgba(242, 140, 40, 0.55);
+  color: #ffbd7a;
+}
+
+.turbo-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.ctrl-btn,
+.primary-btn,
+.accent-btn {
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease, opacity 140ms ease;
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.ctrl-btn {
+  background: var(--bg-elevated);
+  color: var(--cream-soft);
+}
+
+.ctrl-btn:hover:not(:disabled) {
+  background: #332f2a;
+  border-color: var(--border-strong);
+  color: var(--cream);
+}
+
+.ctrl-btn.active {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.primary-btn {
+  background: linear-gradient(180deg, #0b8c63 0%, #07694a 100%);
+  border-color: #16a879;
+  color: var(--cream);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #0ea273 0%, #087653 100%);
+  transform: translateY(-1px);
+}
+
+.primary-btn:disabled,
+.accent-btn:disabled,
+.ctrl-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.primary-btn.large {
+  padding: 10px 22px;
+  font-size: 13.5px;
+}
+
+.accent-btn {
+  background: linear-gradient(180deg, #f28c28 0%, #d47217 100%);
+  border-color: #ffa952;
+  color: #171717;
+  font-weight: 700;
+}
+
+.accent-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fb9a3a 0%, #df7c1e 100%);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Main 3-Column Tactical Layout
+   ========================================================================== */
+
+.battle-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 278px minmax(520px, 1fr) 304px;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.side-panel {
+  background: linear-gradient(180deg, var(--bg-surface) 0%, #191715 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  flex-shrink: 0;
+}
+
+.panel-header.compact {
+  margin-bottom: 7px;
+}
+
+.panel-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.panel-meta,
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--cream-muted);
+}
+
+.panel-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-gold), transparent);
+  margin: 10px 0;
+  flex-shrink: 0;
+}
+
+.empty-hint {
+  font-size: 12px;
+  color: var(--cream-muted);
+  background: var(--bg-inset);
+  border: 1px dashed rgba(255, 249, 240, 0.1);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Left Panel: Candidate Leaders & Terrain
+   ========================================================================== */
+
+.candidate-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.candidate-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.candidate-card:hover {
+  border-color: var(--border-gold);
+  background: #2f2b26;
+}
+
+.candidate-card.leading {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(197, 164, 93, 0.14), var(--bg-elevated) 72%);
+}
+
+.candidate-card.injured {
+  opacity: 0.7;
+  border-color: rgba(217, 75, 61, 0.4);
+}
+
+.candidate-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.candidate-identity {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.leader-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 249, 240, 0.5);
+}
+
+.candidate-name {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.candidate-rank-crown {
+  font-size: 11px;
+  color: var(--gold-bright);
+  margin-left: 3px;
+}
+
+.charisma-score {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--gold-bright);
+  flex-shrink: 0;
+}
+
+.candidate-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--cream-muted);
+  margin-top: 3px;
+}
+
+.candidate-aura-line {
+  font-size: 11px;
+  color: var(--cream-soft);
+  margin-top: 4px;
+}
+
+.candidate-aura-line strong {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.charisma-bar-track {
+  height: 4px;
+  background: var(--bg-inset);
+  border-radius: 99px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.charisma-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--orange) 100%);
+  border-radius: 99px;
+  transition: width 240ms ease;
+}
+
+.terrain-inspector {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  font-size: 12px;
+  max-height: 134px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.terrain-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.terrain-title {
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.terrain-cost {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--cream-muted);
+}
+
+.terrain-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.mini-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--cream-soft);
+}
+
+.mini-pill.emerald {
+  background: var(--emerald-dim);
+  border-color: rgba(15, 163, 115, 0.45);
+  color: #84e6c2;
+}
+
+.mini-pill.gold {
+  background: var(--gold-dim);
+  border-color: rgba(197, 164, 93, 0.48);
+  color: var(--gold-bright);
+}
+
+.mini-pill.orange {
+  background: var(--orange-dim);
+  border-color: rgba(242, 140, 40, 0.5);
+  color: #ffc285;
+}
+
+/* ==========================================================================
+   Center Arena & Canvas
+   ========================================================================== */
+
+.arena-section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 8px;
+}
+
+.canvas-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 42px;
+  background: radial-gradient(circle at center, #201d19 0%, #131210 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#tactical-canvas {
+  display: block;
+  cursor: pointer;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.phase-banner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.phase-banner-inner {
+  padding: 12px 34px;
+  background: rgba(20, 18, 16, 0.92);
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+  animation: bannerPop 240ms cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+
+.phase-banner.overtime .phase-banner-inner {
+  border-color: var(--orange);
+  background: rgba(34, 18, 12, 0.94);
+}
+
+.phase-banner.enemy .phase-banner-inner {
+  border-color: var(--orange);
+}
+
+.phase-banner.player .phase-banner-inner {
+  border-color: var(--emerald-bright);
+}
+
+.phase-banner-sub {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--gold-bright);
+  margin-bottom: 2px;
+}
+
+.phase-banner-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--cream);
+}
+
+@keyframes bannerPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.unit-action-bar {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(23, 21, 19, 0.95);
+  border: 1px solid var(--border-gold);
+  padding: 5px 9px;
+  border-radius: 99px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  z-index: 8;
+  white-space: nowrap;
+}
+
+.action-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--cream);
+  padding: 4px 11px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.action-chip:hover:not(:disabled) {
+  background: #353029;
+  border-color: var(--gold);
+}
+
+.action-chip.skill-chip.armed {
+  background: var(--orange);
+  border-color: #ffbe75;
+  color: #171717;
+}
+
+.action-chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.action-chip.ghost {
+  background: transparent;
+  color: var(--cream-soft);
+}
+
+.chip-key {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  color: inherit;
+}
+
+.arena-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 11.5px;
+  color: var(--cream-muted);
+  flex-shrink: 0;
+}
+
+.legend-items,
+.hotkey-hints {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--cream-soft);
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.swatch.move { background: rgba(15, 163, 115, 0.72); border: 1px solid #3dd4a0; }
+.swatch.attack { background: rgba(242, 140, 40, 0.72); border: 1px solid #ffb060; }
+.swatch.support { background: rgba(197, 164, 93, 0.75); border: 1px solid #f0d797; }
+.swatch.aura { background: transparent; border: 1.5px dashed var(--gold); border-radius: 50%; }
+.swatch.shrine { background: var(--gold); border: 1px solid var(--cream); }
+
+kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--cream-soft);
+  margin-right: 3px;
+}
+
+/* ==========================================================================
+   Right Panel: Unit Inspector, Combat Forecast & Log
+   ========================================================================== */
+
+.unit-inspector {
+  flex-shrink: 0;
+}
+
+.unit-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+}
+
+.unit-card.ally {
+  border-left: 3px solid var(--emerald-bright);
+}
+
+.unit-card.leader {
+  border-left: 3px solid var(--gold);
+}
+
+.unit-card.enemy {
+  border-left: 3px solid var(--orange);
+}
+
+.unit-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.unit-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--cream);
+}
+
+.unit-role {
+  font-size: 11.5px;
+  color: var(--gold-bright);
+}
+
+.unit-hp-bar {
+  margin-top: 7px;
+}
+
+.hp-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+.hp-track {
+  height: 7px;
+  background: var(--bg-inset);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.hp-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 180ms ease;
+}
+
+.hp-fill.ally { background: linear-gradient(90deg, var(--emerald) 0%, var(--emerald-bright) 100%); }
+.hp-fill.enemy { background: linear-gradient(90deg, var(--orange-hot) 0%, var(--orange) 100%); }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.stat-box {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  padding: 4px 5px;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 9.5px;
+  color: var(--cream-muted);
+  letter-spacing: 0.06em;
+}
+
+.stat-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.stat-val.buffed {
+  color: #7ee3bd;
+}
+
+.skill-box {
+  margin-top: 8px;
+  padding: 7px 8px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  font-size: 11.5px;
+}
+
+.skill-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.skill-name {
+  font-weight: 700;
+  color: var(--orange);
+}
+
+.skill-cd {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--gold-bright);
+}
+
+.skill-desc {
+  color: var(--cream-soft);
+  font-size: 11px;
+}
+
+.combat-forecast {
+  flex-shrink: 0;
+}
+
+.forecast-card {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+}
+
+.forecast-versus {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.forecast-side {
+  min-width: 0;
+}
+
+.forecast-side.right {
+  text-align: right;
+}
+
+.forecast-unit-name {
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.forecast-hp-proj {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--cream-soft);
+}
+
+.forecast-hp-proj .lethal {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.forecast-vs-badge {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.forecast-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.forecast-metric {
+  background: var(--bg-elevated);
+  border-radius: 4px;
+  padding: 4px 6px;
+  text-align: center;
+}
+
+.forecast-metric span {
+  display: block;
+  font-size: 9.5px;
+  color: var(--cream-muted);
+}
+
+.forecast-metric strong {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--cream);
+}
+
+.forecast-metric strong.orange { color: var(--orange); }
+.forecast-metric strong.emerald { color: #7ee3bd; }
+.forecast-metric strong.gold { color: var(--gold-bright); }
+
+.combat-log {
+  flex: 1;
+  min-height: 80px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-right: 3px;
+}
+
+.log-entry {
+  font-size: 11.5px;
+  line-height: 1.4;
+  padding: 5px 7px;
+  background: var(--bg-inset);
+  border-left: 2px solid var(--border-strong);
+  border-radius: 0 4px 4px 0;
+  color: var(--cream-soft);
+}
+
+.log-entry.player { border-left-color: var(--emerald-bright); }
+.log-entry.enemy { border-left-color: var(--orange); }
+.log-entry.charisma { border-left-color: var(--gold); color: var(--cream); }
+.log-entry.overtime { border-left-color: var(--danger); background: var(--danger-dim); color: #ffd4ce; }
+
+/* ==========================================================================
+   Modals (Draft & Outcome / Coronation)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 10, 9, 0.84);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 100;
+}
+
+.modal-shell {
+  background: linear-gradient(180deg, #211f1c 0%, #171513 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  max-height: 94vh;
+  width: min(1240px, 96vw);
+  overflow: hidden;
+}
+
+.outcome-shell {
+  width: min(880px, 94vw);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 22px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.ceremonial-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 3px;
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+}
+
+.modal-subtitle {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--cream-soft);
+  max-width: 720px;
+}
+
+.modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Mandatory Class Quota Bar */
+.class-quota-section {
+  padding: 12px 22px;
+  background: var(--bg-inset);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.quota-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.quota-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.quota-status {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.quota-status.valid {
+  background: var(--emerald-dim);
+  border: 1px solid var(--emerald-bright);
+  color: #82e8c3;
+}
+
+.quota-status.invalid {
+  background: var(--orange-dim);
+  border: 1px solid var(--orange);
+  color: #ffc589;
+}
+
+.class-quota-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 7px;
+}
+
+.quota-slot {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.quota-slot.filled {
+  border-color: var(--emerald-bright);
+  background: rgba(8, 118, 83, 0.2);
+}
+
+.quota-slot.over {
+  border-color: var(--danger);
+  background: var(--danger-dim);
+}
+
+.quota-slot.under {
+  border-color: rgba(242, 140, 40, 0.45);
+}
+
+.quota-slot-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.quota-class-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.quota-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.quota-slot.filled .quota-count { color: #82e8c3; }
+.quota-slot.over .quota-count { color: #ff8e83; }
+.quota-slot.under .quota-count { color: var(--orange); }
+
+.quota-role-hint {
+  font-size: 10px;
+  color: var(--cream-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Draft 4-Squad Grid */
+.draft-roster-section {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 22px;
+}
+
+.draft-squads-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.squad-column {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.squad-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.squad-leader-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.squad-badge {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.squad-name {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.squad-aura-tag {
+  font-size: 11px;
+  color: var(--gold-bright);
+}
+
+.villager-row {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) 142px 118px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.villager-row.is-leader {
+  border-color: var(--border-gold);
+  background: linear-gradient(90deg, rgba(197, 164, 93, 0.13), var(--bg-elevated) 55%);
+}
+
+.villager-row.unassigned {
+  border-color: rgba(242, 140, 40, 0.5);
+}
+
+.villager-info {
+  min-width: 0;
+}
+
+.villager-name-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--cream);
+}
+
+.leader-crown-pill {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+}
+
+.status-pill {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.status-pill.injured {
+  background: var(--orange-dim);
+  color: #ffc285;
+}
+
+.status-pill.fallen {
+  background: var(--danger-dim);
+  color: #ff9c92;
+}
+
+.villager-trait {
+  font-size: 11px;
+  color: var(--cream-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.draft-select {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  padding: 5px 7px;
+  font-size: 11.5px;
+  color: var(--cream);
+  width: 100%;
+  cursor: pointer;
+}
+
+.draft-select:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.draft-select.missing {
+  border-color: var(--orange);
+  color: #ffc589;
+}
+
+.leader-fixed-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--gold-bright);
+  text-align: center;
+  padding: 5px;
+  background: rgba(197, 164, 93, 0.08);
+  border: 1px dashed var(--border-gold);
+  border-radius: 5px;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 22px;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.validation-msg {
+  font-size: 12.5px;
+  color: var(--cream-soft);
+}
+
+.validation-msg.ok {
+  color: #82e8c3;
+}
+
+.validation-msg.warn {
+  color: #ffc285;
+}
+
+.modal-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Outcome & Coronation Modal Body
+   ========================================================================== */
+
+.outcome-body {
+  padding: 18px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.coronation-hero {
+  background: linear-gradient(135deg, rgba(197, 164, 93, 0.16), rgba(242, 140, 40, 0.08) 55%, var(--bg-inset));
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+
+.coronation-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+}
+
+.coronation-winner-name {
+  margin: 4px 0 6px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--cream);
+}
+
+.coronation-narrative {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--cream-soft);
+  line-height: 1.6;
+}
+
+.standings-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.standing-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+}
+
+.standing-box.winner {
+  border-color: var(--gold);
+  background: rgba(197, 164, 93, 0.14);
+}
+
+.standing-rank {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--gold-bright);
+}
+
+.standing-name {
+  font-weight: 700;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.standing-score {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin: 5px 0;
+}
+
+.standing-breakdown {
+  font-size: 11px;
+  color: var(--cream-muted);
+}
+
+.honor-roll-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.honor-item {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 11.5px;
+}
+
+.honor-item.injured { border-color: rgba(242, 140, 40, 0.5); }
+.honor-item.fallen { border-color: rgba(217, 75, 61, 0.55); opacity: 0.78; }
+
+.honor-name {
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.honor-sub {
+  font-size: 10.5px;
+  color: var(--cream-muted);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 164, 93, 0.25);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 164, 93, 0.45);
+}
+
+/* Responsive fallback for narrower screens */
+@media (max-width: 1200px) {
+  .battle-layout {
+    grid-template-columns: 240px minmax(420px, 1fr) 265px;
+  }
+  .class-quota-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .draft-squads-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Tactical Command Bar -->
+    <header id="top-bar" class="top-bar">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <path d="M14 2L24 8V20L14 26L4 20V8L14 2Z" stroke="#C5A45D" stroke-width="1.8" fill="rgba(197,164,93,0.12)"/>
+            <path d="M14 6L18.5 14L14 22L9.5 14L14 6Z" fill="#F28C28"/>
+            <circle cx="14" cy="14" r="2.4" fill="#FFF9F0"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="game-title">Tribunal of Ashes</h1>
+          <span class="game-subtitle">Desa Kora · Tactical Trial</span>
+        </div>
+      </div>
+
+      <div id="stage-status-bar" class="stage-status-bar">
+        <div class="stage-pill">
+          <span id="stage-badge" class="stage-num">STAGE 1/3</span>
+          <span id="stage-name" class="stage-name">Border Raid</span>
+        </div>
+        <div class="objective-text" id="stage-objective">Rout raiders or seize the Sacred Shrine</div>
+      </div>
+
+      <div class="turn-controls-bar">
+        <div id="turn-tracker" class="turn-tracker">
+          <span class="turn-label">TURN</span>
+          <span id="turn-count" class="turn-value">1 / 6</span>
+          <span id="overtime-badge" class="overtime-badge hidden">OVERTIME</span>
+        </div>
+
+        <div id="phase-indicator" class="phase-indicator player">PLAYER PHASE</div>
+
+        <div class="turbo-controls">
+          <button id="btn-speed" class="ctrl-btn" title="Toggle Animation Speed (1/2)">1x</button>
+          <button id="btn-auto-advance" class="ctrl-btn active" title="Auto-End Turn when all units have acted">Auto-End</button>
+          <button id="btn-auras" class="ctrl-btn active" title="Toggle Leader Aura Overlay (A)">Auras</button>
+          <button id="btn-open-draft" class="ctrl-btn" title="View Roster & Class Assignments">Roster</button>
+          <button id="btn-end-turn" class="primary-btn" title="End Player Phase (Space)">End Turn</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Tactical Arena -->
+    <main class="battle-layout">
+      <!-- Left Sidebar: Candidate Leaders & Charisma Race -->
+      <aside class="side-panel left-panel" aria-label="Candidate Leaders">
+        <div class="panel-header">
+          <h2 class="panel-title">Candidate Tribunal</h2>
+          <span class="panel-meta">Charisma Race</span>
+        </div>
+        <div id="candidate-list" class="candidate-list"></div>
+
+        <div class="panel-divider"></div>
+
+        <div class="panel-header compact">
+          <h2 class="panel-title">Terrain &amp; Tile</h2>
+          <span id="tile-coords" class="mono-tag">—</span>
+        </div>
+        <div id="terrain-inspector" class="terrain-inspector">
+          <div class="empty-hint">Hover any tile to inspect cover, elevation, and Leader auras.</div>
+        </div>
+      </aside>
+
+      <!-- Center: Interactive HTML5 Tactical Grid Canvas -->
+      <section class="arena-section" aria-label="Tactical Battlefield">
+        <div id="canvas-stage" class="canvas-stage">
+          <canvas id="tactical-canvas"></canvas>
+
+          <!-- Snappy Phase / Escalation Toast Banner -->
+          <div id="phase-banner" class="phase-banner hidden" aria-live="polite">
+            <div class="phase-banner-inner">
+              <span id="phase-banner-sub" class="phase-banner-sub">TURN 1</span>
+              <span id="phase-banner-title" class="phase-banner-title">PLAYER PHASE</span>
+            </div>
+          </div>
+
+          <!-- Floating Action Bar when a unit has moved and can act/wait -->
+          <div id="unit-action-bar" class="unit-action-bar hidden">
+            <button id="btn-action-skill" class="action-chip skill-chip" title="Toggle Active Class Skill (S)">
+              <span class="chip-key">S</span>
+              <span id="action-skill-label">Skill</span>
+            </button>
+            <button id="btn-action-wait" class="action-chip" title="Confirm Position & Wait (W)">
+              <span class="chip-key">W</span>
+              <span>Wait</span>
+            </button>
+            <button id="btn-action-undo" class="action-chip ghost" title="Cancel / Undo Move (Esc)">
+              <span class="chip-key">Esc</span>
+              <span>Cancel</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Compact Legend & Hotkey Footer -->
+        <footer class="arena-footer">
+          <div class="legend-items">
+            <span class="legend-item"><i class="swatch move"></i>Move</span>
+            <span class="legend-item"><i class="swatch attack"></i>Attack</span>
+            <span class="legend-item"><i class="swatch support"></i>Heal / Rally</span>
+            <span class="legend-item"><i class="swatch aura"></i>Leader Aura</span>
+            <span class="legend-item"><i class="swatch shrine"></i>Sacred Shrine</span>
+          </div>
+          <div class="hotkey-hints">
+            <span><kbd>Click</kbd> Select / Act</span>
+            <span><kbd>S</kbd> Skill</span>
+            <span><kbd>W</kbd> Wait</span>
+            <span><kbd>Space</kbd> End Turn</span>
+            <span><kbd>Esc</kbd> Undo</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Right Sidebar: Unit Inspector, Combat Forecast & Log -->
+      <aside class="side-panel right-panel" aria-label="Unit Details and Forecast">
+        <div class="panel-header">
+          <h2 class="panel-title">Unit Inspector</h2>
+          <span id="roster-alive-count" class="mono-tag">16 Active</span>
+        </div>
+        <div id="unit-inspector" class="unit-inspector">
+          <div class="empty-hint">Select any villager or enemy on the battlefield to inspect stats, class skill, and active auras.</div>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <div class="panel-header compact">
+          <h2 class="panel-title">Tactical Forecast</h2>
+          <span id="forecast-tag" class="mono-tag">READY</span>
+        </div>
+        <div id="combat-forecast" class="combat-forecast">
+          <div class="empty-hint">Hover an enemy in orange range (or ally when using Mender/Tactician) to preview damage, crits, knockback, and Charisma gain.</div>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <div class="panel-header compact">
+          <h2 class="panel-title">Battle Chronicle</h2>
+          <span id="stage-casualty-tag" class="mono-tag">0 Injured</span>
+        </div>
+        <div id="combat-log" class="combat-log"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Pre-Battle Drafting & Mandatory Class Assignment Modal -->
+  <div id="draft-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="draft-modal-title">
+    <div class="modal-shell draft-shell">
+      <header class="modal-header">
+        <div class="modal-title-group">
+          <span class="ceremonial-eyebrow">Desa Kora · Council of Sixteen</span>
+          <h2 id="draft-modal-title" class="modal-title">Tribunal of Ashes — Draft &amp; Class Assignment</h2>
+          <p class="modal-subtitle">
+            After the chief's passing, 4 Candidate Leaders rise among 16 villagers. Assign every villager freely — <strong>every one of the 8 core classes must hold exactly 2 villagers</strong> before battle begins.
+          </p>
+        </div>
+        <div class="modal-header-actions">
+          <button id="btn-auto-assign" class="accent-btn">Quick Start · Auto-Assign</button>
+          <button id="btn-shuffle-assign" class="ctrl-btn">Shuffle Valid</button>
+          <button id="btn-new-campaign" class="ctrl-btn hidden" title="Reset saved campaign and redraft from Stage 1">New Run</button>
+          <button id="btn-close-draft" class="ctrl-btn hidden">Return to Battle</button>
+        </div>
+      </header>
+
+      <!-- Mandatory 8-Class Quota Tracker -->
+      <section class="class-quota-section" aria-label="Mandatory Class Slots">
+        <div class="quota-header">
+          <span class="quota-title">Mandatory Class Roster <span class="muted">(2 villagers required per class)</span></span>
+          <span id="quota-status-pill" class="quota-status invalid">0 / 8 Classes Filled</span>
+        </div>
+        <div id="class-quota-grid" class="class-quota-grid"></div>
+      </section>
+
+      <!-- 4 Candidate Squads × 4 Villagers = 16 Villagers -->
+      <section class="draft-roster-section">
+        <div id="draft-squads-grid" class="draft-squads-grid"></div>
+      </section>
+
+      <footer class="modal-footer">
+        <div id="draft-validation-msg" class="validation-msg">
+          Fill all 8 core classes with 2 villagers each (16 total) to deploy to Stage 1.
+        </div>
+        <div class="modal-footer-actions">
+          <button id="btn-start-battle" class="primary-btn large" disabled>Deploy to Stage 1: Border Raid</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Stage Clear / Chieftain Coronation Ending Modal -->
+  <div id="outcome-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="outcome-title">
+    <div class="modal-shell outcome-shell">
+      <header class="modal-header outcome-header">
+        <div class="modal-title-group">
+          <span id="outcome-eyebrow" class="ceremonial-eyebrow">STAGE COMPLETE</span>
+          <h2 id="outcome-title" class="modal-title">Victory at the Border</h2>
+          <p id="outcome-subtitle" class="modal-subtitle"></p>
+        </div>
+      </header>
+
+      <div id="outcome-body" class="outcome-body"></div>
+
+      <footer class="modal-footer">
+        <div id="outcome-note" class="validation-msg"></div>
+        <div id="outcome-actions" class="modal-footer-actions"></div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+(function () {
+  'use strict';
+
+  // ---- js/data/rosterAndClasses.js ----
+// ============================================================================
+// Desa Kora Roster (16 Villagers, 4 Candidate Leaders) & 8 Core Classes
+// Mandatory Rule: Every one of the 8 core classes must hold exactly 2 villagers.
+// ============================================================================
+
+const REQUIRED_PER_CLASS = 2;
+
+const CLASSES = {
+  vanguard: {
+    id: 'vanguard',
+    name: 'Vanguard',
+    role: 'Spear & Shield',
+    glyph: 'VG',
+    weaponType: 'physical',
+    supportType: null,
+    stats: { hp: 34, atk: 12, def: 8, mov: 4, minRange: 1, maxRange: 1, crit: 10 },
+    skill: {
+      name: 'Shield Bash',
+      cooldown: 2,
+      kind: 'attack',
+      bonusDmg: 3,
+      knockback: 1,
+      desc: 'Heavy thrust (+3 DMG) that knocks target back 1 tile (+4 crash DMG into walls/units).'
+    }
+  },
+  blademaster: {
+    id: 'blademaster',
+    name: 'Blademaster',
+    role: 'Ash Kris Duelist',
+    glyph: 'BM',
+    weaponType: 'physical',
+    supportType: null,
+    stats: { hp: 28, atk: 15, def: 5, mov: 5, minRange: 1, maxRange: 1, crit: 25 },
+    skill: {
+      name: 'Ash Cleave',
+      cooldown: 2,
+      kind: 'attack',
+      bonusDmg: 5,
+      bonusCrit: 30,
+      desc: 'Blazing crescent cut dealing +5 DMG with +30% CRIT chance.'
+    }
+  },
+  ranger: {
+    id: 'ranger',
+    name: 'Ranger',
+    role: 'Terrace Longbow',
+    glyph: 'RG',
+    weaponType: 'physical',
+    supportType: null,
+    stats: { hp: 26, atk: 13, def: 4, mov: 4, minRange: 2, maxRange: 3, crit: 22 },
+    skill: {
+      name: 'Pinning Volley',
+      cooldown: 2,
+      kind: 'attack',
+      bonusDmg: 4,
+      slowTurns: 1,
+      desc: 'Piercing shot (+4 DMG) that pins the target (-2 MOV next turn).'
+    }
+  },
+  pyromancer: {
+    id: 'pyromancer',
+    name: 'Pyromancer',
+    role: 'Cinder Staff',
+    glyph: 'PY',
+    weaponType: 'magic',
+    supportType: null,
+    stats: { hp: 25, atk: 14, def: 4, mov: 4, minRange: 1, maxRange: 2, crit: 15 },
+    skill: {
+      name: 'Cinder Burst',
+      cooldown: 3,
+      kind: 'attack',
+      bonusDmg: 3,
+      splashDmg: 6,
+      desc: 'Armor-piercing ember blast (+3 DMG) splashing 6 fire DMG to adjacent foes.'
+    }
+  },
+  warden: {
+    id: 'warden',
+    name: 'Warden',
+    role: 'Basalt Halberd',
+    glyph: 'WD',
+    weaponType: 'physical',
+    supportType: 'guard',
+    stats: { hp: 38, atk: 11, def: 10, mov: 3, minRange: 1, maxRange: 1, crit: 8 },
+    skill: {
+      name: 'Bulwark Vow',
+      cooldown: 2,
+      kind: 'self_or_ally',
+      guardDef: 5,
+      desc: 'Fortifies self and adjacent allies with +5 DEF until next turn (+10 Charisma).'
+    }
+  },
+  strider: {
+    id: 'strider',
+    name: 'Strider',
+    role: 'Ridge Runner',
+    glyph: 'ST',
+    weaponType: 'physical',
+    supportType: null,
+    stats: { hp: 27, atk: 13, def: 5, mov: 6, minRange: 1, maxRange: 1, crit: 18 },
+    skill: {
+      name: 'Gale Strike',
+      cooldown: 2,
+      kind: 'attack',
+      bonusDmg: 4,
+      knockback: 1,
+      grantEvasion: true,
+      desc: 'Lunging strike (+4 DMG, knockback 1) leaving Strider braced (+25% AVO).'
+    }
+  },
+  mender: {
+    id: 'mender',
+    name: 'Mender',
+    role: 'Shrine Healer',
+    glyph: 'MD',
+    weaponType: 'magic',
+    supportType: 'heal',
+    stats: { hp: 26, atk: 10, def: 5, mov: 4, minRange: 1, maxRange: 2, crit: 10 },
+    skill: {
+      name: 'Sacred Mend',
+      cooldown: 1,
+      kind: 'heal',
+      healAmount: 16,
+      desc: 'Restores 16 HP to an ally within 2 tiles & clears slows (+12 Rescue Charisma).'
+    }
+  },
+  tactician: {
+    id: 'tactician',
+    name: 'Tactician',
+    role: 'War Horn & Banner',
+    glyph: 'TC',
+    weaponType: 'physical',
+    supportType: 'rally',
+    stats: { hp: 29, atk: 11, def: 6, mov: 4, minRange: 1, maxRange: 2, crit: 12 },
+    skill: {
+      name: 'Warhorn Rally',
+      cooldown: 2,
+      kind: 'rally',
+      rallyAtk: 4,
+      rallyMov: 1,
+      desc: 'Rallies target ally & adjacent allies (+4 ATK, +1 MOV, -1 Skill CD).'
+    }
+  }
+};
+
+const CLASS_LIST = Object.values(CLASSES);
+
+const CANDIDATE_AURAS = {
+  leader_1: {
+    id: 'atk',
+    name: 'Blaze of Resolve',
+    short: '+4 ATK · +10% CRIT (2 tiles)',
+    radius: 2,
+    color: '#F28C28',
+    atkBonus: 4,
+    critBonus: 10,
+    coronationTitle: 'Chieftain of the Iron Hearth',
+    endingSummary:
+      'Raka Senjaya claims the ash staff by martial valor. Desa Kora fortifies its basalt ridges into an unbreakable highland citadel, feared by raiders across the caldera.'
+  },
+  leader_2: {
+    id: 'mov',
+    name: 'Gale Stride',
+    short: '+1 MOV · +12% AVO (2 tiles)',
+    radius: 2,
+    color: '#0FA373',
+    movBonus: 1,
+    avoBonus: 12,
+    coronationTitle: 'Chieftain of the Swift Wind',
+    endingSummary:
+      'Nadia Kirana unites the terrace runners and border scouts. Under her swift leadership, Desa Kora opens new highland trade paths and outmaneuvers every threat before it reaches the fields.'
+  },
+  leader_3: {
+    id: 'def',
+    name: 'Hearthguard',
+    short: '+4 DEF · +3 HP/turn (2 tiles)',
+    radius: 2,
+    color: '#C5A45D',
+    defBonus: 4,
+    regenBonus: 3,
+    coronationTitle: 'Chieftain of the Enduring Stone',
+    endingSummary:
+      'Bima Darmawan ascends with the unwavering devotion of the families he shielded. Desa Kora rebuilds its shrines in carved stone, entering a quiet golden age of shelter and harvests.'
+  },
+  leader_4: {
+    id: 'cd',
+    name: 'Sacred Resonance',
+    short: '-1 Skill CD/turn · +20% Skill Power',
+    radius: 2,
+    color: '#E6B873',
+    cdReduction: 1,
+    skillPowerMult: 1.2,
+    coronationTitle: 'Chieftain of the Ash Oracle',
+    endingSummary:
+      'Sari Wulandari inherits the shrine flames with wisdom beyond steel. The village weaves ancient caldera rituals with disciplined tactics, becoming a beacon of counsel for neighboring valleys.'
+  }
+};
+
+const VILLAGERS_BASE = [
+  // 4 Candidate Leaders (Leader 1–4)
+  {
+    id: 'leader_1',
+    name: 'Raka Senjaya',
+    epithet: 'Candidate I · The Iron Ember',
+    isLeader: true,
+    leaderIndex: 1,
+    squadLeaderId: 'leader_1',
+    preferredClass: 'blademaster',
+    trait: '+2 ATK in melee',
+    bonus: { atk: 2, hp: 2 }
+  },
+  {
+    id: 'leader_2',
+    name: 'Nadia Kirana',
+    epithet: 'Candidate II · The Wind Runner',
+    isLeader: true,
+    leaderIndex: 2,
+    squadLeaderId: 'leader_2',
+    preferredClass: 'strider',
+    trait: '+8% CRIT · nimble footing',
+    bonus: { crit: 8, hp: 1 }
+  },
+  {
+    id: 'leader_3',
+    name: 'Bima Darmawan',
+    epithet: 'Candidate III · The Stone Hearth',
+    isLeader: true,
+    leaderIndex: 3,
+    squadLeaderId: 'leader_3',
+    preferredClass: 'warden',
+    trait: '+2 DEF · +3 HP',
+    bonus: { def: 2, hp: 3 }
+  },
+  {
+    id: 'leader_4',
+    name: 'Sari Wulandari',
+    epithet: 'Candidate IV · The Ash Oracle',
+    isLeader: true,
+    leaderIndex: 4,
+    squadLeaderId: 'leader_4',
+    preferredClass: 'pyromancer',
+    trait: '+2 ATK · arcane focus',
+    bonus: { atk: 2, crit: 5 }
+  },
+
+  // 12 Regular Villagers (3 per Candidate Squad by default)
+  {
+    id: 'v_05',
+    name: 'Taro Wijaya',
+    epithet: 'Blacksmith Apprentice',
+    isLeader: false,
+    squadLeaderId: 'leader_1',
+    preferredClass: 'vanguard',
+    trait: '+2 HP · forged shield',
+    bonus: { hp: 2, def: 1 }
+  },
+  {
+    id: 'v_06',
+    name: 'Lina Mahendra',
+    epithet: 'Watchtower Bowman',
+    isLeader: false,
+    squadLeaderId: 'leader_1',
+    preferredClass: 'ranger',
+    trait: '+6% CRIT from ridges',
+    bonus: { crit: 6, atk: 1 }
+  },
+  {
+    id: 'v_07',
+    name: 'Guntur Prakoso',
+    epithet: 'Riverboat Hauler',
+    isLeader: false,
+    squadLeaderId: 'leader_1',
+    preferredClass: 'warden',
+    trait: '+3 HP · heavy anchor',
+    bonus: { hp: 3 }
+  },
+  {
+    id: 'v_08',
+    name: 'Dewi Lestari',
+    epithet: 'Grove Herbalist',
+    isLeader: false,
+    squadLeaderId: 'leader_2',
+    preferredClass: 'mender',
+    trait: '+2 HP · swift poultice',
+    bonus: { hp: 2, def: 1 }
+  },
+  {
+    id: 'v_09',
+    name: 'Kadek Surya',
+    epithet: 'Terrace Messenger',
+    isLeader: false,
+    squadLeaderId: 'leader_2',
+    preferredClass: 'strider',
+    trait: '+1 ATK · +5% CRIT',
+    bonus: { atk: 1, crit: 5 }
+  },
+  {
+    id: 'v_10',
+    name: 'Arjun Santoso',
+    epithet: 'Highland Timberman',
+    isLeader: false,
+    squadLeaderId: 'leader_2',
+    preferredClass: 'blademaster',
+    trait: '+2 ATK · steady axe-hand',
+    bonus: { atk: 2 }
+  },
+  {
+    id: 'v_11',
+    name: 'Maya Kusuma',
+    epithet: 'Lantern Keeper',
+    isLeader: false,
+    squadLeaderId: 'leader_3',
+    preferredClass: 'pyromancer',
+    trait: '+1 ATK · ember wick',
+    bonus: { atk: 1, crit: 4 }
+  },
+  {
+    id: 'v_12',
+    name: 'Damar Halim',
+    epithet: 'Quarry Mason',
+    isLeader: false,
+    squadLeaderId: 'leader_3',
+    preferredClass: 'vanguard',
+    trait: '+2 DEF · basalt stance',
+    bonus: { def: 2 }
+  },
+  {
+    id: 'v_13',
+    name: 'Putri Ananda',
+    epithet: 'Shrine Acolyte',
+    isLeader: false,
+    squadLeaderId: 'leader_3',
+    preferredClass: 'mender',
+    trait: '+2 HP · calm spirit',
+    bonus: { hp: 2, crit: 4 }
+  },
+  {
+    id: 'v_14',
+    name: 'Budi Hartono',
+    epithet: 'Border Scout',
+    isLeader: false,
+    squadLeaderId: 'leader_4',
+    preferredClass: 'ranger',
+    trait: '+1 ATK · keen eye',
+    bonus: { atk: 1, crit: 5 }
+  },
+  {
+    id: 'v_15',
+    name: 'Rina Permata',
+    epithet: 'Village Loom-Weaver',
+    isLeader: false,
+    squadLeaderId: 'leader_4',
+    preferredClass: 'tactician',
+    trait: '+1 DEF · sharp plans',
+    bonus: { def: 1, hp: 2 }
+  },
+  {
+    id: 'v_16',
+    name: 'Seno Prabowo',
+    epithet: 'Retired Militia Vet',
+    isLeader: false,
+    squadLeaderId: 'leader_4',
+    preferredClass: 'tactician',
+    trait: '+1 ATK · +1 DEF',
+    bonus: { atk: 1, def: 1 }
+  }
+];
+
+function createInitialRoster() {
+  // Pre-assign only the 4 Candidate Leaders so the player immediately sees the
+  // mandatory 2-per-class rule in action, while Quick Start fills all 16 in 1 click.
+  return VILLAGERS_BASE.map((v) => ({
+    ...v,
+    classId: v.isLeader ? v.preferredClass : '',
+    status: 'READY', // 'READY' | 'INJURED' | 'FALLEN'
+    kills: 0,
+    rescues: 0,
+    objectives: 0,
+    battlesFought: 0
+  }));
+}
+
+function validateClassAssignments(roster) {
+  const counts = {};
+  for (const cls of CLASS_LIST) {
+    counts[cls.id] = 0;
+  }
+  let unassigned = 0;
+  for (const v of roster) {
+    if (!v.classId || !CLASSES[v.classId]) {
+      unassigned++;
+    } else {
+      counts[v.classId]++;
+    }
+  }
+  let filledClasses = 0;
+  const issues = [];
+  for (const cls of CLASS_LIST) {
+    const c = counts[cls.id];
+    if (c === REQUIRED_PER_CLASS) {
+      filledClasses++;
+    } else if (c < REQUIRED_PER_CLASS) {
+      issues.push(`${cls.name} needs ${REQUIRED_PER_CLASS - c} more`);
+    } else {
+      issues.push(`${cls.name} has ${c - REQUIRED_PER_CLASS} too many`);
+    }
+  }
+  const valid = unassigned === 0 && filledClasses === CLASS_LIST.length;
+  return { valid, counts, filledClasses, totalClasses: CLASS_LIST.length, unassigned, issues };
+}
+
+  // ---- js/data/stages.js ----
+// ============================================================================
+// Terrain Definitions, Enemy Archetypes & 3 Playable Stages (10x8 Compact Grid)
+// ============================================================================
+
+const GRID_COLS = 10;
+const GRID_ROWS = 8;
+
+const TERRAIN = {
+  plains: {
+    id: 'plains',
+    code: '.',
+    name: 'Ash Plains',
+    moveCost: 1,
+    defBonus: 0,
+    atkBonus: 0,
+    avoBonus: 0,
+    rangeBonus: 0,
+    healPerTurn: 0,
+    burnDmg: 0,
+    passable: true,
+    desc: 'Open terraced ground. Unimpeded footing.'
+  },
+  forest: {
+    id: 'forest',
+    code: 'F',
+    name: 'Cinder Grove',
+    moveCost: 2,
+    defBonus: 2,
+    atkBonus: 0,
+    avoBonus: 15,
+    rangeBonus: 0,
+    healPerTurn: 0,
+    burnDmg: 0,
+    passable: true,
+    desc: 'Dense canopy cover: +2 DEF, +15% AVO, costs 2 MOV.'
+  },
+  rock: {
+    id: 'rock',
+    code: 'R',
+    name: 'High Ground',
+    moveCost: 2,
+    defBonus: 2,
+    atkBonus: 2,
+    avoBonus: 5,
+    rangeBonus: 1,
+    healPerTurn: 0,
+    burnDmg: 0,
+    passable: true,
+    desc: 'Elevated basalt ridge: +2 ATK, +2 DEF, +1 Max Range for ranged attacks.'
+  },
+  wall: {
+    id: 'wall',
+    code: '#',
+    name: 'Basalt Pillar',
+    moveCost: 99,
+    defBonus: 0,
+    atkBonus: 0,
+    avoBonus: 0,
+    rangeBonus: 0,
+    healPerTurn: 0,
+    burnDmg: 0,
+    passable: false,
+    desc: 'Impassable obsidian cliff. Knocking foes into basalt deals +4 crash DMG.'
+  },
+  shrine: {
+    id: 'shrine',
+    code: 'S',
+    name: 'Sacred Shrine',
+    moveCost: 1,
+    defBonus: 3,
+    atkBonus: 0,
+    avoBonus: 10,
+    rangeBonus: 0,
+    healPerTurn: 5,
+    burnDmg: 0,
+    passable: true,
+    desc: 'Ancestral objective: +3 DEF, heals +5 HP/turn, awards +15 Charisma when held.'
+  },
+  ember: {
+    id: 'ember',
+    code: 'E',
+    name: 'Smoldering Ash',
+    moveCost: 1,
+    defBonus: 0,
+    atkBonus: 1,
+    avoBonus: 0,
+    rangeBonus: 0,
+    healPerTurn: 0,
+    burnDmg: 5,
+    passable: true,
+    desc: 'Scorching caldera ash: +1 ATK, but deals 5 burn DMG at turn start.'
+  }
+};
+
+const CODE_TO_TERRAIN = Object.fromEntries(
+  Object.values(TERRAIN).map((t) => [t.code, t.id])
+);
+
+function parseStageGrid(rows) {
+  return rows.map((rowStr, y) =>
+    rowStr.split('').map((ch, x) => ({
+      x,
+      y,
+      terrain: CODE_TO_TERRAIN[ch] || 'plains',
+      shrineOwner: null // 'player' | 'enemy' | null
+    }))
+  );
+}
+
+const ENEMY_TEMPLATES = {
+  raider: {
+    templateId: 'raider',
+    name: 'Ash Raider',
+    className: 'Brigand',
+    glyph: 'RD',
+    weaponType: 'physical',
+    stats: { hp: 23, atk: 11, def: 4, mov: 4, minRange: 1, maxRange: 1, crit: 8 }
+  },
+  skirmisher: {
+    templateId: 'skirmisher',
+    name: 'Ridge Bowman',
+    className: 'Archer',
+    glyph: 'AR',
+    weaponType: 'physical',
+    stats: { hp: 20, atk: 12, def: 3, mov: 4, minRange: 2, maxRange: 2, crit: 14 }
+  },
+  shieldbearer: {
+    templateId: 'shieldbearer',
+    name: 'Basalt Brute',
+    className: 'Heavy',
+    glyph: 'HV',
+    weaponType: 'physical',
+    stats: { hp: 31, atk: 12, def: 8, mov: 3, minRange: 1, maxRange: 1, crit: 6 }
+  },
+  pyro_cultist: {
+    templateId: 'pyro_cultist',
+    name: 'Ember Acolyte',
+    className: 'Pyromancer',
+    glyph: 'EM',
+    weaponType: 'magic',
+    stats: { hp: 21, atk: 13, def: 3, mov: 4, minRange: 1, maxRange: 2, crit: 12 }
+  },
+  captain: {
+    templateId: 'captain',
+    name: 'Raider Captain Vorn',
+    className: 'War Captain',
+    glyph: 'CP',
+    isBoss: true,
+    weaponType: 'physical',
+    stats: { hp: 38, atk: 15, def: 7, mov: 4, minRange: 1, maxRange: 1, crit: 16 }
+  },
+  ash_warden: {
+    templateId: 'ash_warden',
+    name: 'Ash Warden Torak',
+    className: 'Siege Warden',
+    glyph: 'AW',
+    isBoss: true,
+    weaponType: 'physical',
+    stats: { hp: 44, atk: 16, def: 9, mov: 3, minRange: 1, maxRange: 1, crit: 14 }
+  },
+  warlord: {
+    templateId: 'warlord',
+    name: 'Obsidian Warlord Kaelen',
+    className: 'Caldera Warlord',
+    glyph: 'WL',
+    isBoss: true,
+    weaponType: 'physical',
+    stats: { hp: 52, atk: 18, def: 9, mov: 4, minRange: 1, maxRange: 2, crit: 20 }
+  }
+};
+
+const STAGES = [
+  {
+    id: 'stage_1',
+    index: 0,
+    title: 'Border Raid',
+    subtitle: 'Outskirts of Desa Kora',
+    turnLimit: 6,
+    deployCount: 8,
+    winType: 'rout_or_seize',
+    objectiveText: 'Rout all Raiders or seize the Watch Shrine (East) with a Candidate Leader',
+    briefing:
+      'Caldera raiders strike the eastern terrace at dusk. Lead Desa Kora’s newly assigned fighters to break the raid before ashfall escalates.',
+    mapRows: [
+      '..F..R..#.',
+      '.F..R....S',
+      '....#..F..',
+      '..F....R..',
+      '..R....F..',
+      '....#.....',
+      '.F....R.F.',
+      '....F.....'
+    ],
+    playerSpawns: [
+      { x: 1, y: 3 },
+      { x: 1, y: 4 },
+      { x: 2, y: 2 },
+      { x: 2, y: 5 },
+      { x: 0, y: 2 },
+      { x: 0, y: 5 },
+      { x: 1, y: 1 },
+      { x: 1, y: 6 }
+    ],
+    enemies: [
+      { template: 'raider', x: 6, y: 2 },
+      { template: 'raider', x: 6, y: 5 },
+      { template: 'skirmisher', x: 7, y: 3 },
+      { template: 'shieldbearer', x: 7, y: 1 },
+      { template: 'pyro_cultist', x: 8, y: 6 },
+      { template: 'captain', x: 8, y: 2 }
+    ]
+  },
+  {
+    id: 'stage_2',
+    index: 1,
+    title: 'Shrine Defense',
+    subtitle: 'Heart of the Sacred Grove',
+    turnLimit: 7,
+    deployCount: 10,
+    winType: 'rout_or_defend',
+    objectiveText: 'Defeat the Ash Warden & forces, or hold the Central Shrine until Turn 7',
+    briefing:
+      'Raider reinforcements converge on the ancestral hearth. Hold the Central Sacred Shrine, protect wounded villagers, and prove who deserves the staff.',
+    mapRows: [
+      '...R..F...',
+      '.F..#...R.',
+      '....F..F..',
+      '.R..S..#..',
+      '..#..S..R.',
+      '..F..F....',
+      '.R...#..F.',
+      '...F..R...'
+    ],
+    playerSpawns: [
+      { x: 4, y: 3 },
+      { x: 5, y: 4 },
+      { x: 3, y: 3 },
+      { x: 4, y: 4 },
+      { x: 5, y: 3 },
+      { x: 3, y: 4 },
+      { x: 4, y: 2 },
+      { x: 5, y: 5 },
+      { x: 2, y: 3 },
+      { x: 6, y: 4 }
+    ],
+    enemies: [
+      { template: 'raider', x: 0, y: 1 },
+      { template: 'skirmisher', x: 1, y: 6 },
+      { template: 'shieldbearer', x: 8, y: 1 },
+      { template: 'raider', x: 9, y: 3 },
+      { template: 'pyro_cultist', x: 9, y: 6 },
+      { template: 'skirmisher', x: 6, y: 0 },
+      { template: 'raider', x: 3, y: 7 },
+      { template: 'ash_warden', x: 8, y: 5 }
+    ]
+  },
+  {
+    id: 'stage_3',
+    index: 2,
+    title: 'Final Trial',
+    subtitle: 'The Ashen Caldera',
+    turnLimit: 8,
+    deployCount: 12,
+    winType: 'boss_or_seize',
+    objectiveText: 'Slay Warlord Kaelen or seize the Northern Crown Shrine (Top Center)',
+    briefing:
+      'At the caldera rim stands Warlord Kaelen. Every strike, rescue, and shrine claim now decides the next Chieftain of Desa Kora.',
+    mapRows: [
+      '..#..S..#.',
+      '.RE....ER.',
+      '...F...F..',
+      '.S..#.#..S',
+      '..R.....R.',
+      '.F..E.E..F',
+      '..........',
+      '..F....F..'
+    ],
+    playerSpawns: [
+      { x: 4, y: 6 },
+      { x: 5, y: 6 },
+      { x: 3, y: 6 },
+      { x: 6, y: 6 },
+      { x: 2, y: 6 },
+      { x: 7, y: 6 },
+      { x: 4, y: 7 },
+      { x: 5, y: 7 },
+      { x: 3, y: 7 },
+      { x: 6, y: 7 },
+      { x: 1, y: 6 },
+      { x: 8, y: 6 }
+    ],
+    enemies: [
+      { template: 'warlord', x: 5, y: 0 },
+      { template: 'shieldbearer', x: 4, y: 1 },
+      { template: 'shieldbearer', x: 6, y: 1 },
+      { template: 'skirmisher', x: 1, y: 1 },
+      { template: 'skirmisher', x: 8, y: 1 },
+      { template: 'pyro_cultist', x: 3, y: 2 },
+      { template: 'pyro_cultist', x: 6, y: 2 },
+      { template: 'raider', x: 1, y: 3 },
+      { template: 'raider', x: 8, y: 3 }
+    ]
+  }
+];
+
+  // ---- js/state/gameState.js ----
+// ============================================================================
+// Centralized State Store for Tribunal of Ashes
+// Manages: Roster & Class Assignments, Candidate Charisma, Stage Progression,
+//          Grid State, Turn Counter, and Turbo Settings.
+// ============================================================================
+
+
+
+function createInitialCharisma() {
+  const map = {};
+  for (const leaderId of Object.keys(CANDIDATE_AURAS)) {
+    map[leaderId] = {
+      total: 0,
+      combat: 0,
+      rescues: 0,
+      objectives: 0,
+      leadership: 0
+    };
+  }
+  return map;
+}
+
+const SAVE_KEY = 'tribunal_of_ashes_save_v1';
+
+class GameStateStore {
+  constructor() {
+    this.listeners = new Set();
+    if (!this.loadFromStorage()) {
+      this.resetCampaign(false);
+    }
+  }
+
+  resetCampaign(clearSaved = true) {
+    if (clearSaved) this.clearStorage();
+    this.state = {
+      phase: 'DRAFT', // 'DRAFT' | 'BATTLE' | 'STAGE_CLEAR' | 'CORONATION' | 'DEFEAT'
+      campaignStarted: false,
+      stageIndex: 0,
+      roster: createInitialRoster(),
+      charisma: createInitialCharisma(),
+      stageHistory: [],
+      settings: {
+        speed: 1, // 1 or 2
+        autoAdvance: true,
+        showAuras: true
+      },
+      battle: null
+    };
+    this.notify();
+  }
+
+  subscribe(fn) {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  }
+
+  notify() {
+    this.saveToStorage();
+    for (const fn of this.listeners) {
+      fn(this.state);
+    }
+  }
+
+  saveToStorage() {
+    try {
+      if (!this.state) return;
+      const b = this.state.battle;
+      const serializable = {
+        version: 1,
+        phase: this.state.phase,
+        campaignStarted: this.state.campaignStarted,
+        stageIndex: this.state.stageIndex,
+        roster: this.state.roster,
+        charisma: this.state.charisma,
+        stageHistory: this.state.stageHistory,
+        settings: this.state.settings,
+        battle: b
+          ? {
+              stageIndex: b.stage.index,
+              grid: b.grid,
+              units: b.units.map((u) => ({
+                ...u,
+                renderX: u.x,
+                renderY: u.y
+              })),
+              turn: b.turn,
+              turnLimit: b.turnLimit,
+              isOvertime: b.isOvertime,
+              overtimeTurns: b.overtimeTurns,
+              turnPhase: b.turnPhase === 'ENEMY' ? 'PLAYER' : b.turnPhase,
+              stageCasualties: b.stageCasualties,
+              stageCharismaStart: b.stageCharismaStart,
+              combatLog: b.combatLog
+            }
+          : null
+      };
+      window.localStorage.setItem(SAVE_KEY, JSON.stringify(serializable));
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }
+
+  loadFromStorage() {
+    try {
+      const raw = window.localStorage.getItem(SAVE_KEY);
+      if (!raw) return false;
+      const data = JSON.parse(raw);
+      if (!data || data.version !== 1 || !Array.isArray(data.roster) || data.roster.length !== 16) {
+        return false;
+      }
+
+      let hydratedBattle = null;
+      if (data.battle && STAGES[data.battle.stageIndex]) {
+        hydratedBattle = {
+          stage: STAGES[data.battle.stageIndex],
+          grid: data.battle.grid,
+          units: data.battle.units.map((u) => ({
+            ...u,
+            renderX: u.x,
+            renderY: u.y
+          })),
+          turn: data.battle.turn || 1,
+          turnLimit: data.battle.turnLimit || STAGES[data.battle.stageIndex].turnLimit,
+          isOvertime: Boolean(data.battle.isOvertime),
+          overtimeTurns: data.battle.overtimeTurns || 0,
+          turnPhase: 'PLAYER',
+          selectedUnitId: null,
+          pendingMove: null,
+          skillArmed: false,
+          hoveredTile: null,
+          reachableMap: new Map(),
+          attackRangeSet: new Set(),
+          supportRangeSet: new Set(),
+          forecast: null,
+          stageCasualties: data.battle.stageCasualties || [],
+          stageCharismaStart: data.battle.stageCharismaStart || {},
+          combatLog: data.battle.combatLog || []
+        };
+      }
+
+      this.state = {
+        phase: data.phase || 'DRAFT',
+        campaignStarted: Boolean(data.campaignStarted),
+        stageIndex: data.stageIndex || 0,
+        roster: data.roster,
+        charisma: data.charisma || createInitialCharisma(),
+        stageHistory: data.stageHistory || [],
+        settings: data.settings || { speed: 1, autoAdvance: true, showAuras: true },
+        battle: hydratedBattle
+      };
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  clearStorage() {
+    try {
+      window.localStorage.removeItem(SAVE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  getState() {
+    return this.state;
+  }
+
+  // ---- Draft & Roster Mutations ----
+
+  setVillagerClass(villagerId, classId) {
+    const v = this.state.roster.find((r) => r.id === villagerId);
+    if (!v) return;
+    v.classId = classId;
+    this.notify();
+  }
+
+  setVillagerSquad(villagerId, squadLeaderId) {
+    const v = this.state.roster.find((r) => r.id === villagerId);
+    if (!v || v.isLeader) return;
+    v.squadLeaderId = squadLeaderId;
+    this.notify();
+  }
+
+  autoAssignClasses(shuffle = false) {
+    // Guarantees every one of the 8 core classes has exactly 2 villagers (16 total).
+    if (!shuffle) {
+      // Assign each villager their preferred class (which already totals 2 per class!)
+      const counts = Object.fromEntries(CLASS_LIST.map((c) => [c.id, 0]));
+      for (const v of this.state.roster) {
+        if (v.preferredClass && counts[v.preferredClass] < REQUIRED_PER_CLASS) {
+          v.classId = v.preferredClass;
+          counts[v.preferredClass]++;
+        } else {
+          v.classId = '';
+        }
+      }
+      // Fill any remainder
+      for (const v of this.state.roster) {
+        if (!v.classId) {
+          const open = CLASS_LIST.find((c) => counts[c.id] < REQUIRED_PER_CLASS);
+          if (open) {
+            v.classId = open.id;
+            counts[open.id]++;
+          }
+        }
+      }
+    } else {
+      // Build exact pool of 16 class slots (2 of each) and Fisher-Yates shuffle
+      const pool = [];
+      for (const cls of CLASS_LIST) {
+        for (let i = 0; i < REQUIRED_PER_CLASS; i++) {
+          pool.push(cls.id);
+        }
+      }
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      this.state.roster.forEach((v, idx) => {
+        v.classId = pool[idx];
+      });
+    }
+    this.notify();
+  }
+
+  getDraftValidation() {
+    return validateClassAssignments(this.state.roster);
+  }
+
+  // ---- Charisma & Standings ----
+
+  awardCharisma(leaderId, amount, category = 'combat') {
+    const entry = this.state.charisma[leaderId];
+    if (!entry || amount <= 0) return;
+    entry.total += amount;
+    if (entry[category] !== undefined) {
+      entry[category] += amount;
+    }
+  }
+
+  getCandidateStandings() {
+    const leaders = this.state.roster.filter((v) => v.isLeader);
+    return leaders
+      .map((leader) => ({
+        leader,
+        aura: CANDIDATE_AURAS[leader.id],
+        score: this.state.charisma[leader.id]
+      }))
+      .sort((a, b) => {
+        if (b.score.total !== a.score.total) return b.score.total - a.score.total;
+        return a.leader.leaderIndex - b.leader.leaderIndex;
+      });
+  }
+
+  // ---- Stage Initialization ----
+
+  startStage(stageIndex) {
+    const stage = STAGES[stageIndex];
+    if (!stage) return;
+
+    this.state.stageIndex = stageIndex;
+    this.state.campaignStarted = true;
+    this.state.phase = 'BATTLE';
+
+    // Select deployed villagers:
+    // Always prioritize surviving Candidate Leaders first, then READY villagers
+    // trying to maximize class diversity, then INJURED villagers (with 75% HP) if needed.
+    const leaders = this.state.roster.filter((v) => v.isLeader && v.status !== 'FALLEN');
+    const readyRegulars = this.state.roster.filter((v) => !v.isLeader && v.status === 'READY');
+    const injuredRegulars = this.state.roster.filter((v) => !v.isLeader && v.status === 'INJURED');
+
+    const chosen = [...leaders];
+    const coveredClasses = new Set(chosen.map((v) => v.classId));
+
+    // Pass 1: pick READY villagers that cover classes not yet deployed
+    for (const v of readyRegulars) {
+      if (chosen.length >= stage.deployCount) break;
+      if (!coveredClasses.has(v.classId)) {
+        chosen.push(v);
+        coveredClasses.add(v.classId);
+      }
+    }
+    // Pass 2: fill remaining slots with READY villagers balanced across squads
+    for (const v of readyRegulars) {
+      if (chosen.length >= stage.deployCount) break;
+      if (!chosen.includes(v)) chosen.push(v);
+    }
+    // Pass 3: if roster took heavy injuries, pull injured regulars at reduced HP
+    for (const v of injuredRegulars) {
+      if (chosen.length >= stage.deployCount) break;
+      if (!chosen.includes(v)) chosen.push(v);
+    }
+
+    const playerUnits = chosen.map((v, idx) => {
+      const cls = CLASSES[v.classId] || CLASSES.vanguard;
+      const spawn = stage.playerSpawns[idx % stage.playerSpawns.length];
+      const maxHp = cls.stats.hp + (v.bonus?.hp || 0);
+      const startHp = v.status === 'INJURED' ? Math.max(10, Math.round(maxHp * 0.72)) : maxHp;
+      v.battlesFought += 1;
+
+      return {
+        id: v.id,
+        rosterId: v.id,
+        team: 'player',
+        name: v.name,
+        epithet: v.epithet,
+        isLeader: v.isLeader,
+        leaderIndex: v.leaderIndex || null,
+        squadLeaderId: v.squadLeaderId,
+        classId: cls.id,
+        className: cls.name,
+        glyph: cls.glyph,
+        weaponType: cls.weaponType,
+        supportType: cls.supportType,
+        x: spawn.x,
+        y: spawn.y,
+        renderX: spawn.x,
+        renderY: spawn.y,
+        hp: startHp,
+        maxHp,
+        atk: cls.stats.atk + (v.bonus?.atk || 0),
+        def: cls.stats.def + (v.bonus?.def || 0),
+        mov: cls.stats.mov,
+        minRange: cls.stats.minRange,
+        maxRange: cls.stats.maxRange,
+        crit: cls.stats.crit + (v.bonus?.crit || 0),
+        skill: cls.skill,
+        skillCooldown: 0,
+        acted: false,
+        alive: true,
+        wasInjuredStart: v.status === 'INJURED',
+        statuses: {
+          guardDef: 0,
+          rallyAtk: 0,
+          rallyMov: 0,
+          slowTurns: 0,
+          evadeBoost: 0
+        }
+      };
+    });
+
+    const enemyUnits = stage.enemies.map((spec, idx) => {
+      const tmpl = ENEMY_TEMPLATES[spec.template];
+      return {
+        id: `enemy_${stage.index}_${idx}`,
+        team: 'enemy',
+        name: tmpl.name,
+        epithet: tmpl.isBoss ? 'Enemy Commander' : 'Caldera Force',
+        isLeader: false,
+        isBoss: Boolean(tmpl.isBoss),
+        classId: tmpl.templateId,
+        className: tmpl.className,
+        glyph: tmpl.glyph,
+        weaponType: tmpl.weaponType,
+        supportType: null,
+        x: spec.x,
+        y: spec.y,
+        renderX: spec.x,
+        renderY: spec.y,
+        hp: tmpl.stats.hp,
+        maxHp: tmpl.stats.hp,
+        atk: tmpl.stats.atk,
+        def: tmpl.stats.def,
+        mov: tmpl.stats.mov,
+        minRange: tmpl.stats.minRange,
+        maxRange: tmpl.stats.maxRange,
+        crit: tmpl.stats.crit,
+        skill: null,
+        skillCooldown: 0,
+        acted: false,
+        alive: true,
+        statuses: {
+          guardDef: 0,
+          rallyAtk: 0,
+          rallyMov: 0,
+          slowTurns: 0,
+          evadeBoost: 0
+        }
+      };
+    });
+
+    const grid = parseStageGrid(stage.mapRows);
+
+    this.state.battle = {
+      stage,
+      grid,
+      units: [...playerUnits, ...enemyUnits],
+      turn: 1,
+      turnLimit: stage.turnLimit,
+      isOvertime: false,
+      overtimeTurns: 0,
+      turnPhase: 'PLAYER', // 'PLAYER' | 'ENEMY' | 'ANIMATING'
+      selectedUnitId: null,
+      pendingMove: null, // { unitId, originX, originY, destX, destY, path }
+      skillArmed: false,
+      hoveredTile: null,
+      reachableMap: new Map(), // key "x,y" -> { x, y, cost, path }
+      attackRangeSet: new Set(), // key "x,y"
+      supportRangeSet: new Set(), // key "x,y"
+      forecast: null,
+      stageCasualties: [],
+      stageCharismaStart: Object.fromEntries(
+        Object.entries(this.state.charisma).map(([k, v]) => [k, v.total])
+      ),
+      combatLog: [
+        {
+          kind: 'charisma',
+          text: `Stage ${stage.index + 1}: ${stage.title} begins. ${stage.objectiveText}.`
+        }
+      ]
+    };
+
+    this.notify();
+  }
+
+  addLog(text, kind = 'player') {
+    const b = this.state.battle;
+    if (!b) return;
+    b.combatLog.unshift({ kind, text, turn: b.turn });
+    if (b.combatLog.length > 32) b.combatLog.length = 32;
+  }
+
+  toggleSpeed() {
+    this.state.settings.speed = this.state.settings.speed === 1 ? 2 : 1;
+    this.notify();
+  }
+
+  toggleAutoAdvance() {
+    this.state.settings.autoAdvance = !this.state.settings.autoAdvance;
+    this.notify();
+  }
+
+  toggleShowAuras() {
+    this.state.settings.showAuras = !this.state.settings.showAuras;
+    this.notify();
+  }
+
+  recoverRestingVillagers() {
+    // Villagers who were INJURED and sat out a stage recover to READY!
+    const deployedIds = new Set(
+      (this.state.battle?.units || []).filter((u) => u.team === 'player').map((u) => u.rosterId)
+    );
+    for (const v of this.state.roster) {
+      if (v.status === 'INJURED' && !deployedIds.has(v.id)) {
+        v.status = 'READY';
+      }
+    }
+  }
+}
+
+const gameStore = new GameStateStore();
+
+  // ---- js/engine/tacticalEngine.js ----
+// ============================================================================
+// Tactical Combat Engine — Pathfinding, Auras, Skills, Combat, AI & Overtime
+// ============================================================================
+
+
+
+function tileKey(x, y) {
+  return `${x},${y}`;
+}
+
+function manhattan(x1, y1, x2, y2) {
+  return Math.abs(x1 - x2) + Math.abs(y1 - y2);
+}
+
+function inBounds(x, y) {
+  return x >= 0 && x < GRID_COLS && y >= 0 && y < GRID_ROWS;
+}
+
+function getUnitAt(battle, x, y, ignoreUnitId = null) {
+  return (
+    battle.units.find(
+      (u) => u.alive && u.id !== ignoreUnitId && u.x === x && u.y === y
+    ) || null
+  );
+}
+
+// Compute all active Candidate Leader Auras + Squad Bond at a given tile (x, y)
+function computeAuraBuffsAt(battle, unit, x, y) {
+  const buffs = {
+    atk: 0,
+    def: 0,
+    mov: 0,
+    crit: 0,
+    avo: 0,
+    regen: 0,
+    cdReduction: 0,
+    skillPowerMult: 1,
+    activeAuras: [],
+    squadBond: false
+  };
+
+  if (unit.team !== 'player') return buffs;
+
+  const leaders = battle.units.filter(
+    (u) => u.alive && u.team === 'player' && u.isLeader
+  );
+
+  for (const leader of leaders) {
+    const aura = CANDIDATE_AURAS[leader.id];
+    if (!aura) continue;
+    const dist = manhattan(x, y, leader.x, leader.y);
+    if (dist <= aura.radius) {
+      if (aura.atkBonus) buffs.atk += aura.atkBonus;
+      if (aura.defBonus) buffs.def += aura.defBonus;
+      if (aura.movBonus) buffs.mov += aura.movBonus;
+      if (aura.critBonus) buffs.crit += aura.critBonus;
+      if (aura.avoBonus) buffs.avo += aura.avoBonus;
+      if (aura.regenBonus) buffs.regen += aura.regenBonus;
+      if (aura.cdReduction) buffs.cdReduction += aura.cdReduction;
+      if (aura.skillPowerMult) buffs.skillPowerMult = Math.max(buffs.skillPowerMult, aura.skillPowerMult);
+      buffs.activeAuras.push({
+        leaderId: leader.id,
+        leaderName: leader.name,
+        auraName: aura.name,
+        short: aura.short,
+        color: aura.color
+      });
+    }
+    // Squad Bond: aligned regular villagers within 3 tiles of their own squad leader
+    if (!unit.isLeader && unit.squadLeaderId === leader.id && dist <= 3) {
+      buffs.atk += 1;
+      buffs.def += 1;
+      buffs.squadBond = true;
+    }
+  }
+
+  return buffs;
+}
+
+function getEffectiveStats(battle, unit, atX = unit.x, atY = unit.y) {
+  const tile = battle.grid[atY][atX];
+  const terrain = TERRAIN[tile.terrain];
+  const aura = computeAuraBuffsAt(battle, unit, atX, atY);
+  const overtimeAtk = battle.isOvertime ? 3 : 0;
+  const overtimeCrit = battle.isOvertime ? 15 : 0;
+
+  const mov = Math.max(
+    1,
+    unit.mov +
+      aura.mov +
+      (unit.statuses.rallyMov || 0) -
+      (unit.statuses.slowTurns > 0 ? 2 : 0)
+  );
+  const maxRange =
+    unit.maxRange >= 2 ? unit.maxRange + terrain.rangeBonus : unit.maxRange;
+
+  return {
+    atk: unit.atk + aura.atk + terrain.atkBonus + (unit.statuses.rallyAtk || 0) + overtimeAtk,
+    def: unit.def + aura.def + terrain.defBonus + (unit.statuses.guardDef || 0),
+    mov,
+    minRange: unit.minRange,
+    maxRange,
+    crit: Math.min(95, unit.crit + aura.crit + overtimeCrit),
+    avo: terrain.avoBonus + aura.avo + (unit.statuses.evadeBoost || 0),
+    terrain,
+    aura
+  };
+}
+
+// Dijkstra movement calculation
+function computeReachableTiles(battle, unit) {
+  const eff = getEffectiveStats(battle, unit, unit.x, unit.y);
+  const maxMov = eff.mov;
+  const bestCost = new Map();
+  const result = new Map();
+
+  const startKey = tileKey(unit.x, unit.y);
+  bestCost.set(startKey, 0);
+  result.set(startKey, { x: unit.x, y: unit.y, cost: 0, path: [{ x: unit.x, y: unit.y }] });
+
+  const queue = [{ x: unit.x, y: unit.y, cost: 0, path: [{ x: unit.x, y: unit.y }] }];
+  const dirs = [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1]
+  ];
+
+  while (queue.length > 0) {
+    queue.sort((a, b) => a.cost - b.cost);
+    const cur = queue.shift();
+
+    for (const [dx, dy] of dirs) {
+      const nx = cur.x + dx;
+      const ny = cur.y + dy;
+      if (!inBounds(nx, ny)) continue;
+
+      const tile = battle.grid[ny][nx];
+      const terrain = TERRAIN[tile.terrain];
+      if (!terrain.passable) continue;
+
+      const occupant = getUnitAt(battle, nx, ny, unit.id);
+      if (occupant && occupant.team !== unit.team) continue; // enemies block movement
+
+      const nextCost = cur.cost + terrain.moveCost;
+      if (nextCost > maxMov) continue;
+
+      const k = tileKey(nx, ny);
+      if (bestCost.has(k) && bestCost.get(k) <= nextCost) continue;
+      bestCost.set(k, nextCost);
+
+      const nextPath = [...cur.path, { x: nx, y: ny }];
+      queue.push({ x: nx, y: ny, cost: nextCost, path: nextPath });
+
+      // Can only stop on unoccupied tile (or own origin)
+      if (!occupant) {
+        result.set(k, { x: nx, y: ny, cost: nextCost, path: nextPath });
+      }
+    }
+  }
+
+  return result;
+}
+
+function computeActionRanges(battle, unit, reachableMap, fixedOrigin = null, skillArmed = false) {
+  const attackSet = new Set();
+  const supportSet = new Set();
+  const origins = fixedOrigin
+    ? [{ x: fixedOrigin.x, y: fixedOrigin.y }]
+    : Array.from(reachableMap.values());
+
+  const canHeal = unit.supportType === 'heal';
+  const canRally = unit.supportType === 'rally';
+  const canGuardSelf = unit.supportType === 'guard' && skillArmed && unit.skillCooldown === 0;
+
+  for (const pos of origins) {
+    const eff = getEffectiveStats(battle, unit, pos.x, pos.y);
+
+    if (canGuardSelf) {
+      supportSet.add(tileKey(pos.x, pos.y));
+    }
+
+    for (let y = 0; y < GRID_ROWS; y++) {
+      for (let x = 0; x < GRID_COLS; x++) {
+        const d = manhattan(pos.x, pos.y, x, y);
+        if (d < eff.minRange || d > eff.maxRange) continue;
+        const k = tileKey(x, y);
+        if (!canGuardSelf) {
+          attackSet.add(k);
+        }
+        if (canHeal || canRally) {
+          supportSet.add(k);
+        }
+      }
+    }
+  }
+
+  return { attackSet, supportSet };
+}
+
+function findBestAttackOrigin(battle, unit, targetX, targetY, reachableMap, isSupport = false) {
+  let best = null;
+  let bestScore = -Infinity;
+
+  for (const node of reachableMap.values()) {
+    const eff = getEffectiveStats(battle, unit, node.x, node.y);
+    const d = manhattan(node.x, node.y, targetX, targetY);
+    if (d < eff.minRange || d > eff.maxRange) continue;
+
+    // Score tile quality: terrain bonuses + leader auras + slight preference for staying closer/not burning
+    const t = eff.terrain;
+    let score =
+      t.atkBonus * 4 +
+      t.defBonus * 3 +
+      (t.id === 'shrine' ? 12 : 0) -
+      t.burnDmg * 3 +
+      eff.aura.activeAuras.length * 4 -
+      node.cost * 0.4;
+    if (!isSupport && unit.maxRange >= 2 && d >= 2) {
+      score += 5; // prefer safe ranged distance
+    }
+    if (node.x === unit.x && node.y === unit.y) {
+      score += 1.5; // slight tie-breaker for current tile
+    }
+
+    if (score > bestScore) {
+      bestScore = score;
+      best = node;
+    }
+  }
+
+  return best;
+}
+
+function previewCombat(battle, attacker, defender, atkPos, useSkill = false) {
+  const aEff = getEffectiveStats(battle, attacker, atkPos.x, atkPos.y);
+  const dEff = getEffectiveStats(battle, defender, defender.x, defender.y);
+
+  const skillActive = Boolean(
+    useSkill && attacker.skill && attacker.skill.kind === 'attack' && attacker.skillCooldown === 0
+  );
+  const skillPower = skillActive ? aEff.aura.skillPowerMult : 1;
+
+  const rawDefense =
+    attacker.weaponType === 'magic' ? Math.floor(dEff.def * 0.45) : dEff.def;
+  const skillBonusDmg = skillActive
+    ? Math.round((attacker.skill.bonusDmg || 0) * skillPower)
+    : 0;
+
+  const damage = Math.max(2, aEff.atk + skillBonusDmg - rawDefense);
+  const hitChance = Math.max(65, Math.min(100, 96 - dEff.avo + (skillActive ? 6 : 0)));
+  const critChance = Math.min(
+    95,
+    aEff.crit + (skillActive ? attacker.skill.bonusCrit || 0 : 0)
+  );
+
+  // Knockback preview
+  let knockbackInfo = null;
+  if (skillActive && attacker.skill.knockback) {
+    const dx = Math.sign(defender.x - atkPos.x);
+    const dy = Math.sign(defender.y - atkPos.y);
+    const kx = defender.x + dx;
+    const ky = defender.y + dy;
+    if (!inBounds(kx, ky) || !TERRAIN[battle.grid[ky][kx].terrain].passable || getUnitAt(battle, kx, ky)) {
+      knockbackInfo = { blocked: true, crashDmg: 4, toX: defender.x, toY: defender.y };
+    } else {
+      knockbackInfo = { blocked: false, crashDmg: 0, toX: kx, toY: ky };
+    }
+  }
+
+  // Splash preview (Pyromancer Cinder Burst)
+  const splashTargets = [];
+  if (skillActive && attacker.skill.splashDmg) {
+    for (const u of battle.units) {
+      if (
+        u.alive &&
+        u.team !== attacker.team &&
+        u.id !== defender.id &&
+        manhattan(u.x, u.y, defender.x, defender.y) === 1
+      ) {
+        splashTargets.push({ unit: u, dmg: Math.round(attacker.skill.splashDmg * skillPower) });
+      }
+    }
+  }
+
+  const totalPrimaryDmg = damage + (knockbackInfo?.crashDmg || 0);
+  const defenderSurvives = defender.hp - totalPrimaryDmg > 0;
+
+  // Counterattack check (defender counters if survives and attacker is within defender's weapon range)
+  const dist = manhattan(atkPos.x, atkPos.y, defender.x, defender.y);
+  const afterPosX = knockbackInfo && !knockbackInfo.blocked ? knockbackInfo.toX : defender.x;
+  const afterPosY = knockbackInfo && !knockbackInfo.blocked ? knockbackInfo.toY : defender.y;
+  const distAfterKb = manhattan(atkPos.x, atkPos.y, afterPosX, afterPosY);
+
+  const canCounter =
+    defenderSurvives &&
+    distAfterKb >= dEff.minRange &&
+    distAfterKb <= dEff.maxRange;
+
+  let counterDamage = 0;
+  let counterHit = 0;
+  if (canCounter) {
+    const aDefForCounter =
+      defender.weaponType === 'magic' ? Math.floor(aEff.def * 0.45) : aEff.def;
+    counterDamage = Math.max(1, dEff.atk - aDefForCounter);
+    counterHit = Math.max(55, Math.min(98, 92 - aEff.avo));
+  }
+
+  // Expected Charisma gain for player actions
+  let charismaGain = 0;
+  let charismaLeaderId = null;
+  if (attacker.team === 'player') {
+    charismaLeaderId = attacker.isLeader ? attacker.id : attacker.squadLeaderId;
+    if (attacker.isLeader) {
+      charismaGain = defenderSurvives ? 3 : defender.isBoss ? 22 : 12;
+    } else if (aEff.aura.activeAuras.some((a) => a.leaderId === attacker.squadLeaderId)) {
+      charismaGain = defenderSurvives ? 2 : 6;
+    }
+  }
+
+  return {
+    kind: 'combat',
+    attacker,
+    defender,
+    atkPos,
+    skillActive,
+    skillName: skillActive ? attacker.skill.name : null,
+    damage,
+    totalPrimaryDmg,
+    hitChance,
+    critChance,
+    knockbackInfo,
+    splashTargets,
+    defenderAfterHp: Math.max(0, defender.hp - totalPrimaryDmg),
+    canCounter,
+    counterDamage,
+    counterHit,
+    attackerAfterHp: Math.max(0, attacker.hp - (canCounter ? counterDamage : 0)),
+    aEff,
+    dEff,
+    charismaGain,
+    charismaLeaderId
+  };
+}
+
+function previewSupport(battle, actor, target, actPos, useSkill = false) {
+  const aEff = getEffectiveStats(battle, actor, actPos.x, actPos.y);
+  const skillPower = aEff.aura.skillPowerMult;
+
+  if (actor.supportType === 'heal') {
+    const isSkill = useSkill && actor.skillCooldown === 0;
+    const baseHeal = isSkill ? actor.skill.healAmount : 10;
+    const healAmount = Math.round(baseHeal * skillPower);
+    const actualHeal = Math.min(target.maxHp - target.hp, healAmount);
+    const leaderId = actor.isLeader ? actor.id : actor.squadLeaderId;
+    return {
+      kind: 'support',
+      supportType: 'heal',
+      actor,
+      target,
+      actPos,
+      skillActive: isSkill,
+      skillName: isSkill ? actor.skill.name : 'Field Mend',
+      healAmount,
+      actualHeal,
+      targetAfterHp: Math.min(target.maxHp, target.hp + healAmount),
+      charismaGain: actualHeal > 0 ? (isSkill ? 12 : 7) : 3,
+      charismaLeaderId: leaderId,
+      aEff
+    };
+  }
+
+  if (actor.supportType === 'rally') {
+    const isSkill = useSkill && actor.skillCooldown === 0;
+    const affected = battle.units.filter(
+      (u) =>
+        u.alive &&
+        u.team === 'player' &&
+        (u.id === target.id || (isSkill && manhattan(u.x, u.y, target.x, target.y) === 1))
+    );
+    const leaderId = actor.isLeader ? actor.id : actor.squadLeaderId;
+    return {
+      kind: 'support',
+      supportType: 'rally',
+      actor,
+      target,
+      actPos,
+      skillActive: isSkill,
+      skillName: isSkill ? actor.skill.name : 'Inspire',
+      affectedCount: affected.length,
+      atkBonus: isSkill ? 4 : 3,
+      movBonus: isSkill ? 1 : 0,
+      charismaGain: 6 + affected.length * 2,
+      charismaLeaderId: leaderId,
+      aEff
+    };
+  }
+
+  // Warden Bulwark Vow
+  const affected = battle.units.filter(
+    (u) =>
+      u.alive &&
+      u.team === 'player' &&
+      manhattan(u.x, u.y, actPos.x, actPos.y) <= 1
+  );
+  const leaderId = actor.isLeader ? actor.id : actor.squadLeaderId;
+  return {
+    kind: 'support',
+    supportType: 'guard',
+    actor,
+    target: actor,
+    actPos,
+    skillActive: true,
+    skillName: actor.skill.name,
+    affectedCount: affected.length,
+    guardDef: actor.skill.guardDef,
+    charismaGain: 10,
+    charismaLeaderId: leaderId,
+    aEff
+  };
+}
+
+// ============================================================================
+// Async Battle Controller — Executes Actions, Animations, Enemy AI & Escalation
+// ============================================================================
+
+class TacticalEngine {
+  constructor(store, renderer, uiHooks) {
+    this.store = store;
+    this.renderer = renderer;
+    this.uiHooks = uiHooks;
+    this.busy = false;
+  }
+
+  getSpeedMult() {
+    return this.store.getState().settings.speed === 2 ? 0.52 : 1;
+  }
+
+  sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, Math.max(40, ms * this.getSpeedMult())));
+  }
+
+  selectUnit(unitId) {
+    const state = this.store.getState();
+    const b = state.battle;
+    if (!b || b.turnPhase !== 'PLAYER' || this.busy) return;
+
+    const unit = b.units.find((u) => u.id === unitId && u.alive);
+    if (!unit) {
+      this.clearSelection();
+      return;
+    }
+
+    b.selectedUnitId = unit.id;
+    b.pendingMove = null;
+    b.skillArmed = false;
+    b.forecast = null;
+
+    if (unit.team === 'player' && !unit.acted) {
+      b.reachableMap = computeReachableTiles(b, unit);
+      const { attackSet, supportSet } = computeActionRanges(b, unit, b.reachableMap, null, false);
+      b.attackRangeSet = attackSet;
+      b.supportRangeSet = supportSet;
+    } else {
+      // Allow inspecting enemy threat range!
+      b.reachableMap = computeReachableTiles(b, unit);
+      const { attackSet } = computeActionRanges(b, unit, b.reachableMap, null, false);
+      b.attackRangeSet = attackSet;
+      b.supportRangeSet = new Set();
+    }
+
+    this.store.notify();
+  }
+
+  clearSelection() {
+    const b = this.store.getState().battle;
+    if (!b) return;
+    if (b.pendingMove) {
+      const u = b.units.find((unit) => unit.id === b.pendingMove.unitId);
+      if (u) {
+        u.x = b.pendingMove.originX;
+        u.y = b.pendingMove.originY;
+        u.renderX = u.x;
+        u.renderY = u.y;
+      }
+    }
+    b.selectedUnitId = null;
+    b.pendingMove = null;
+    b.skillArmed = false;
+    b.reachableMap = new Map();
+    b.attackRangeSet = new Set();
+    b.supportRangeSet = new Set();
+    b.forecast = null;
+    this.store.notify();
+  }
+
+  toggleSkillArmed() {
+    const b = this.store.getState().battle;
+    if (!b || b.turnPhase !== 'PLAYER' || this.busy || !b.selectedUnitId) return;
+    const unit = b.units.find((u) => u.id === b.selectedUnitId);
+    if (!unit || unit.team !== 'player' || unit.acted || !unit.skill || unit.skillCooldown > 0) return;
+
+    // If Warden arms Bulwark Vow, allow immediate self-cast!
+    b.skillArmed = !b.skillArmed;
+    const origin = b.pendingMove ? { x: b.pendingMove.destX, y: b.pendingMove.destY } : null;
+    const { attackSet, supportSet } = computeActionRanges(b, unit, b.reachableMap, origin, b.skillArmed);
+    b.attackRangeSet = attackSet;
+    b.supportRangeSet = supportSet;
+
+    if (unit.supportType === 'guard' && b.skillArmed) {
+      const pos = origin || { x: unit.x, y: unit.y };
+      b.forecast = previewSupport(b, unit, unit, pos, true);
+    } else {
+      b.forecast = null;
+    }
+    this.store.notify();
+  }
+
+  async waitSelectedUnit() {
+    const b = this.store.getState().battle;
+    if (!b || b.turnPhase !== 'PLAYER' || this.busy || !b.selectedUnitId) return;
+    const unit = b.units.find((u) => u.id === b.selectedUnitId);
+    if (!unit || unit.team !== 'player' || unit.acted) return;
+
+    this.finishUnitAction(unit);
+    await this.afterPlayerAction();
+  }
+
+  handleTileHover(x, y) {
+    const b = this.store.getState().battle;
+    if (!b) return;
+    if (!inBounds(x, y)) {
+      b.hoveredTile = null;
+      b.forecast = null;
+      this.store.notify();
+      return;
+    }
+
+    if (b.hoveredTile && b.hoveredTile.x === x && b.hoveredTile.y === y) return;
+    b.hoveredTile = { x, y };
+    b.forecast = null;
+
+    if (b.turnPhase === 'PLAYER' && !this.busy && b.selectedUnitId) {
+      const sel = b.units.find((u) => u.id === b.selectedUnitId);
+      if (sel && sel.team === 'player' && !sel.acted) {
+        const target = getUnitAt(b, x, y);
+        const fixedOrigin = b.pendingMove ? { x: b.pendingMove.destX, y: b.pendingMove.destY } : null;
+
+        if (sel.supportType === 'guard' && b.skillArmed && target && target.id === sel.id) {
+          b.forecast = previewSupport(b, sel, sel, fixedOrigin || { x: sel.x, y: sel.y }, true);
+        } else if (target && target.team === 'enemy' && b.attackRangeSet.has(tileKey(x, y))) {
+          const atkOrigin = fixedOrigin
+            ? fixedOrigin
+            : findBestAttackOrigin(b, sel, x, y, b.reachableMap, false);
+          if (atkOrigin) {
+            const eff = getEffectiveStats(b, sel, atkOrigin.x, atkOrigin.y);
+            const dist = manhattan(atkOrigin.x, atkOrigin.y, x, y);
+            if (dist >= eff.minRange && dist <= eff.maxRange) {
+              b.forecast = previewCombat(b, sel, target, atkOrigin, b.skillArmed);
+            }
+          }
+        } else if (
+          target &&
+          target.team === 'player' &&
+          target.id !== sel.id &&
+          (sel.supportType === 'heal' || sel.supportType === 'rally') &&
+          b.supportRangeSet.has(tileKey(x, y))
+        ) {
+          const actOrigin = fixedOrigin
+            ? fixedOrigin
+            : findBestAttackOrigin(b, sel, x, y, b.reachableMap, true);
+          if (actOrigin) {
+            const eff = getEffectiveStats(b, sel, actOrigin.x, actOrigin.y);
+            const dist = manhattan(actOrigin.x, actOrigin.y, x, y);
+            if (dist >= eff.minRange && dist <= eff.maxRange) {
+              b.forecast = previewSupport(b, sel, target, actOrigin, b.skillArmed);
+            }
+          }
+        }
+      }
+    }
+
+    this.store.notify();
+  }
+
+  async handleTileClick(x, y) {
+    const b = this.store.getState().battle;
+    if (!b || b.turnPhase !== 'PLAYER' || this.busy || !inBounds(x, y)) return;
+
+    const clickedUnit = getUnitAt(b, x, y);
+    const sel = b.selectedUnitId
+      ? b.units.find((u) => u.id === b.selectedUnitId && u.alive)
+      : null;
+
+    // 1. No active ready player unit selected -> select clicked unit
+    if (!sel || sel.team !== 'player' || sel.acted) {
+      if (clickedUnit) {
+        this.selectUnit(clickedUnit.id);
+      } else {
+        this.clearSelection();
+      }
+      return;
+    }
+
+    const fixedOrigin = b.pendingMove ? { x: b.pendingMove.destX, y: b.pendingMove.destY } : null;
+
+    // 2. Warden self-cast Bulwark Vow when armed and clicking self
+    if (sel.supportType === 'guard' && b.skillArmed && clickedUnit && clickedUnit.id === sel.id) {
+      const origin = fixedOrigin || { x: sel.x, y: sel.y };
+      const plan = previewSupport(b, sel, sel, origin, true);
+      await this.executeSupport(plan, null);
+      return;
+    }
+
+    // 3. Clicking an enemy in attack range -> Turbo move (if needed) + Attack!
+    if (clickedUnit && clickedUnit.team === 'enemy' && b.attackRangeSet.has(tileKey(x, y))) {
+      const originNode = fixedOrigin
+        ? { x: fixedOrigin.x, y: fixedOrigin.y, path: null }
+        : findBestAttackOrigin(b, sel, x, y, b.reachableMap, false);
+
+      if (originNode) {
+        const eff = getEffectiveStats(b, sel, originNode.x, originNode.y);
+        const dist = manhattan(originNode.x, originNode.y, x, y);
+        if (dist >= eff.minRange && dist <= eff.maxRange) {
+          const forecast = previewCombat(b, sel, clickedUnit, originNode, b.skillArmed);
+          await this.executeCombat(forecast, fixedOrigin ? null : originNode.path);
+          return;
+        }
+      }
+    }
+
+    // 4. Clicking an ally in support range (Mender Heal / Tactician Rally)
+    if (
+      clickedUnit &&
+      clickedUnit.team === 'player' &&
+      clickedUnit.id !== sel.id &&
+      (sel.supportType === 'heal' || sel.supportType === 'rally') &&
+      b.supportRangeSet.has(tileKey(x, y))
+    ) {
+      const originNode = fixedOrigin
+        ? { x: fixedOrigin.x, y: fixedOrigin.y, path: null }
+        : findBestAttackOrigin(b, sel, x, y, b.reachableMap, true);
+      if (originNode) {
+        const eff = getEffectiveStats(b, sel, originNode.x, originNode.y);
+        const dist = manhattan(originNode.x, originNode.y, x, y);
+        if (dist >= eff.minRange && dist <= eff.maxRange) {
+          const plan = previewSupport(b, sel, clickedUnit, originNode, b.skillArmed);
+          await this.executeSupport(plan, fixedOrigin ? null : originNode.path);
+          return;
+        }
+      }
+    }
+
+    // 5. Clicking on self after moving (or before moving) -> confirm Wait!
+    if (clickedUnit && clickedUnit.id === sel.id && b.pendingMove) {
+      await this.waitSelectedUnit();
+      return;
+    }
+
+    // 6. Clicking another ready allied unit when not mid-move -> switch selection
+    if (!b.pendingMove && clickedUnit && clickedUnit.team === 'player' && clickedUnit.id !== sel.id) {
+      this.selectUnit(clickedUnit.id);
+      return;
+    }
+
+    // 7. Clicking a reachable empty tile -> stage movement (can still attack, skill, wait, or undo!)
+    if (!b.pendingMove && !clickedUnit && b.reachableMap.has(tileKey(x, y))) {
+      const node = b.reachableMap.get(tileKey(x, y));
+      this.busy = true;
+      await this.renderer.animateMove(sel, node.path, this.getSpeedMult());
+      const originX = sel.x;
+      const originY = sel.y;
+      sel.x = x;
+      sel.y = y;
+      sel.renderX = x;
+      sel.renderY = y;
+
+      b.pendingMove = {
+        unitId: sel.id,
+        originX,
+        originY,
+        destX: x,
+        destY: y,
+        path: node.path
+      };
+      const { attackSet, supportSet } = computeActionRanges(
+        b,
+        sel,
+        b.reachableMap,
+        { x, y },
+        b.skillArmed
+      );
+      b.attackRangeSet = attackSet;
+      b.supportRangeSet = supportSet;
+      b.forecast = null;
+      this.busy = false;
+
+      // Turbo convenience: if no valid enemy/support targets exist from this tile AND not Warden with ready skill,
+      // keep action bar open (or allow one-click Wait / Undo so player never loses control)
+      this.store.notify();
+      return;
+    }
+
+    // 8. Otherwise cancel/clear
+    if (clickedUnit) {
+      this.clearSelection();
+      this.selectUnit(clickedUnit.id);
+    } else {
+      this.clearSelection();
+    }
+  }
+
+  async executeCombat(forecast, movePath) {
+    const b = this.store.getState().battle;
+    const { attacker, defender, atkPos, skillActive } = forecast;
+    this.busy = true;
+    b.forecast = null;
+    this.store.notify();
+
+    if (movePath && movePath.length > 1) {
+      await this.renderer.animateMove(attacker, movePath, this.getSpeedMult());
+      attacker.x = atkPos.x;
+      attacker.y = atkPos.y;
+      attacker.renderX = atkPos.x;
+      attacker.renderY = atkPos.y;
+    }
+
+    // Trigger skill cooldown if used
+    if (skillActive && attacker.skill) {
+      attacker.skillCooldown = attacker.skill.cooldown;
+      if (attacker.skill.grantEvasion) {
+        attacker.statuses.evadeBoost = 25;
+      }
+    }
+
+    // Roll primary strike
+    const hitRoll = Math.random() * 100;
+    const didHit = hitRoll <= forecast.hitChance;
+    const didCrit = didHit && Math.random() * 100 <= forecast.critChance;
+    const dealt = didHit ? (didCrit ? Math.round(forecast.damage * 1.55) : forecast.damage) : 0;
+
+    await this.renderer.animateLunge(
+      attacker,
+      defender,
+      attacker.weaponType === 'magic' || attacker.maxRange >= 2,
+      skillActive,
+      this.getSpeedMult()
+    );
+
+    if (!didHit) {
+      this.renderer.spawnPopup(defender.x, defender.y, 'MISS', '#DCD2C0');
+      this.store.addLog(
+        `${attacker.name} swings at ${defender.name}, but misses!`,
+        attacker.team
+      );
+    } else {
+      defender.hp = Math.max(0, defender.hp - dealt);
+      this.renderer.spawnImpact(defender.x, defender.y, didCrit ? '#F28C28' : '#FFF9F0', didCrit);
+      this.renderer.spawnPopup(
+        defender.x,
+        defender.y,
+        didCrit ? `CRIT -${dealt}!` : `-${dealt}`,
+        didCrit ? '#F28C28' : '#FFF9F0',
+        didCrit
+      );
+      if (didCrit) this.renderer.triggerShake(7);
+      else this.renderer.triggerShake(3);
+
+      const skillNote = skillActive ? ` [${attacker.skill.name}]` : '';
+      this.store.addLog(
+        `${attacker.name}${skillNote} strikes ${defender.name} for ${dealt} DMG${didCrit ? ' (CRIT!)' : ''}.`,
+        attacker.team
+      );
+
+      // Pinning slow
+      if (skillActive && attacker.skill.slowTurns && defender.hp > 0) {
+        defender.statuses.slowTurns = attacker.skill.slowTurns;
+        this.renderer.spawnPopup(defender.x, defender.y - 0.35, 'PINNED', '#C5A45D');
+      }
+
+      // Knockback resolution
+      if (forecast.knockbackInfo && defender.hp > 0) {
+        if (forecast.knockbackInfo.blocked) {
+          defender.hp = Math.max(0, defender.hp - forecast.knockbackInfo.crashDmg);
+          this.renderer.spawnPopup(
+            defender.x,
+            defender.y - 0.4,
+            `CRASH -${forecast.knockbackInfo.crashDmg}`,
+            '#E35D25'
+          );
+          this.store.addLog(`${defender.name} slams into cover for 4 crash DMG!`, attacker.team);
+        } else {
+          const kbPath = [
+            { x: defender.x, y: defender.y },
+            { x: forecast.knockbackInfo.toX, y: forecast.knockbackInfo.toY }
+          ];
+          await this.renderer.animateMove(defender, kbPath, this.getSpeedMult() * 0.65);
+          defender.x = forecast.knockbackInfo.toX;
+          defender.y = forecast.knockbackInfo.toY;
+          defender.renderX = defender.x;
+          defender.renderY = defender.y;
+          this.renderer.spawnPopup(defender.x, defender.y - 0.35, 'KNOCKBACK', '#C5A45D');
+        }
+      }
+
+      // Pyromancer splash damage
+      if (forecast.splashTargets.length > 0) {
+        for (const sp of forecast.splashTargets) {
+          if (!sp.unit.alive) continue;
+          sp.unit.hp = Math.max(0, sp.unit.hp - sp.dmg);
+          this.renderer.spawnImpact(sp.unit.x, sp.unit.y, '#F28C28', false);
+          this.renderer.spawnPopup(sp.unit.x, sp.unit.y, `-${sp.dmg}`, '#F28C28');
+          if (sp.unit.hp <= 0) {
+            this.handleUnitDefeated(sp.unit, attacker);
+          }
+        }
+      }
+    }
+
+    // Check defender defeat
+    if (defender.hp <= 0) {
+      this.handleUnitDefeated(defender, attacker);
+    } else if (forecast.canCounter) {
+      // Counterattack!
+      const distAfter = manhattan(attacker.x, attacker.y, defender.x, defender.y);
+      const dEff = getEffectiveStats(b, defender, defender.x, defender.y);
+      if (distAfter >= dEff.minRange && distAfter <= dEff.maxRange) {
+        await this.sleep(160);
+        await this.renderer.animateLunge(
+          defender,
+          attacker,
+          defender.weaponType === 'magic' || defender.maxRange >= 2,
+          false,
+          this.getSpeedMult()
+        );
+        const cHit = Math.random() * 100 <= forecast.counterHit;
+        if (cHit) {
+          attacker.hp = Math.max(0, attacker.hp - forecast.counterDamage);
+          this.renderer.spawnImpact(attacker.x, attacker.y, '#F28C28', false);
+          this.renderer.spawnPopup(attacker.x, attacker.y, `-${forecast.counterDamage}`, '#FFAE66');
+          this.renderer.triggerShake(3);
+          this.store.addLog(
+            `${defender.name} counters ${attacker.name} for ${forecast.counterDamage} DMG.`,
+            defender.team
+          );
+          if (attacker.hp <= 0) {
+            this.handleUnitDefeated(attacker, defender);
+          }
+        } else {
+          this.renderer.spawnPopup(attacker.x, attacker.y, 'DODGE', '#82E8C3');
+        }
+      }
+    }
+
+    // Award combat / leadership Charisma for player attackers
+    if (attacker.team === 'player' && didHit) {
+      const killed = !defender.alive;
+      if (attacker.isLeader) {
+        const gain = killed ? (defender.isBoss ? 22 : 12) : 3;
+        this.store.awardCharisma(attacker.id, gain, 'combat');
+        this.renderer.spawnPopup(attacker.x, attacker.y - 0.5, `+${gain} CHA`, '#E0C482');
+      } else {
+        const aEff = getEffectiveStats(b, attacker, attacker.x, attacker.y);
+        if (aEff.aura.activeAuras.some((a) => a.leaderId === attacker.squadLeaderId)) {
+          const gain = killed ? 6 : 2;
+          this.store.awardCharisma(attacker.squadLeaderId, gain, 'leadership');
+          if (killed) {
+            this.renderer.spawnPopup(attacker.x, attacker.y - 0.5, `+${gain} Squad CHA`, '#C5A45D');
+          }
+        }
+      }
+    }
+
+    await this.sleep(180);
+    if (attacker.alive) {
+      this.finishUnitAction(attacker);
+    } else {
+      b.selectedUnitId = null;
+      b.pendingMove = null;
+      b.reachableMap = new Map();
+      b.attackRangeSet = new Set();
+      b.supportRangeSet = new Set();
+    }
+
+    this.busy = false;
+    this.store.notify();
+
+    if (attacker.team === 'player') {
+      await this.afterPlayerAction();
+    }
+  }
+
+  async executeSupport(plan, movePath) {
+    const b = this.store.getState().battle;
+    const { actor, target, actPos, supportType, skillActive } = plan;
+    this.busy = true;
+    b.forecast = null;
+    this.store.notify();
+
+    if (movePath && movePath.length > 1) {
+      await this.renderer.animateMove(actor, movePath, this.getSpeedMult());
+      actor.x = actPos.x;
+      actor.y = actPos.y;
+      actor.renderX = actPos.x;
+      actor.renderY = actPos.y;
+    }
+
+    if (skillActive && actor.skill) {
+      actor.skillCooldown = actor.skill.cooldown;
+    }
+
+    if (supportType === 'heal') {
+      const before = target.hp;
+      target.hp = Math.min(target.maxHp, target.hp + plan.healAmount);
+      target.statuses.slowTurns = 0;
+      const healed = target.hp - before;
+      this.renderer.spawnImpact(target.x, target.y, '#0FA373', true);
+      this.renderer.spawnPopup(target.x, target.y, `+${healed} HP`, '#82E8C3', true);
+      const vRec = this.store.getState().roster.find((r) => r.id === actor.rosterId);
+      if (vRec) vRec.rescues += 1;
+
+      this.store.awardCharisma(plan.charismaLeaderId, plan.charismaGain, 'rescues');
+      this.renderer.spawnPopup(actor.x, actor.y - 0.45, `+${plan.charismaGain} CHA`, '#E0C482');
+      this.store.addLog(
+        `${actor.name} casts ${plan.skillName} on ${target.name} (+${healed} HP · +${plan.charismaGain} Charisma).`,
+        'charisma'
+      );
+    } else if (supportType === 'rally') {
+      const targets = b.units.filter(
+        (u) =>
+          u.alive &&
+          u.team === 'player' &&
+          (u.id === target.id || (skillActive && manhattan(u.x, u.y, target.x, target.y) === 1))
+      );
+      for (const ally of targets) {
+        ally.statuses.rallyAtk = Math.max(ally.statuses.rallyAtk, plan.atkBonus);
+        ally.statuses.rallyMov = Math.max(ally.statuses.rallyMov, plan.movBonus);
+        if (skillActive && ally.skillCooldown > 0) ally.skillCooldown -= 1;
+        this.renderer.spawnImpact(ally.x, ally.y, '#C5A45D', false);
+        this.renderer.spawnPopup(ally.x, ally.y, 'RALLIED!', '#E0C482');
+      }
+      this.store.awardCharisma(plan.charismaLeaderId, plan.charismaGain, 'leadership');
+      this.store.addLog(
+        `${actor.name} sounds ${plan.skillName} for ${targets.length} ally unit(s) (+${plan.charismaGain} Charisma).`,
+        'charisma'
+      );
+    } else if (supportType === 'guard') {
+      const targets = b.units.filter(
+        (u) => u.alive && u.team === 'player' && manhattan(u.x, u.y, actor.x, actor.y) <= 1
+      );
+      for (const ally of targets) {
+        ally.statuses.guardDef = Math.max(ally.statuses.guardDef, plan.guardDef);
+        this.renderer.spawnImpact(ally.x, ally.y, '#C5A45D', false);
+        this.renderer.spawnPopup(ally.x, ally.y, `+${plan.guardDef} DEF`, '#E0C482');
+      }
+      this.store.awardCharisma(plan.charismaLeaderId, plan.charismaGain, 'rescues');
+      this.store.addLog(
+        `${actor.name} invokes Bulwark Vow (+${plan.guardDef} DEF to ${targets.length} units · +${plan.charismaGain} Charisma).`,
+        'charisma'
+      );
+    }
+
+    await this.sleep(200);
+    this.finishUnitAction(actor);
+    this.busy = false;
+    this.store.notify();
+    await this.afterPlayerAction();
+  }
+
+  handleUnitDefeated(victim, killer) {
+    const state = this.store.getState();
+    const b = state.battle;
+    victim.alive = false;
+    victim.hp = 0;
+
+    if (killer && killer.team === 'player') {
+      const vKiller = state.roster.find((r) => r.id === killer.rosterId);
+      if (vKiller) vKiller.kills += 1;
+    }
+
+    if (victim.team === 'player') {
+      const vRec = state.roster.find((r) => r.id === victim.rosterId);
+      if (vRec) {
+        // Injured in Stage 1-2; Fallen if already injured or downed in Stage 3 Final Trial
+        const isFinalStage = b.stage.index === STAGES.length - 1;
+        if (!vRec.isLeader && (vRec.status === 'INJURED' || isFinalStage)) {
+          vRec.status = 'FALLEN';
+          b.stageCasualties.push({ name: vRec.name, severity: 'FALLEN' });
+          this.store.addLog(`${vRec.name} has FALLEN in the ash!`, 'overtime');
+        } else {
+          vRec.status = 'INJURED';
+          b.stageCasualties.push({ name: vRec.name, severity: 'INJURED' });
+          this.store.addLog(`${vRec.name} is severely INJURED and retreats!`, 'enemy');
+        }
+      }
+    } else {
+      this.store.addLog(`${victim.name} defeated!`, 'player');
+    }
+  }
+
+  finishUnitAction(unit) {
+    const b = this.store.getState().battle;
+    unit.acted = true;
+
+    // Check Shrine Capture reward when a player unit stops on a Sacred Shrine
+    const tile = b.grid[unit.y][unit.x];
+    if (unit.team === 'player' && tile.terrain === 'shrine' && tile.shrineOwner !== 'player') {
+      tile.shrineOwner = 'player';
+      const leaderId = unit.isLeader ? unit.id : unit.squadLeaderId;
+      const bonus = unit.isLeader ? 15 : 8;
+      this.store.awardCharisma(leaderId, bonus, 'objectives');
+      const vRec = this.store.getState().roster.find((r) => r.id === unit.rosterId);
+      if (vRec) vRec.objectives += 1;
+      this.renderer.spawnPopup(unit.x, unit.y - 0.5, `SHRINE +${bonus} CHA`, '#E0C482', true);
+      this.store.addLog(
+        `${unit.name} claims the Sacred Shrine (+${bonus} Charisma)!`,
+        'charisma'
+      );
+    }
+
+    b.selectedUnitId = null;
+    b.pendingMove = null;
+    b.skillArmed = false;
+    b.reachableMap = new Map();
+    b.attackRangeSet = new Set();
+    b.supportRangeSet = new Set();
+    b.forecast = null;
+  }
+
+  async afterPlayerAction() {
+    const state = this.store.getState();
+    const b = state.battle;
+    if (!b) return;
+
+    if (this.checkBattleOutcome()) return;
+
+    // Auto-End Turn toggle check
+    const anyReady = b.units.some((u) => u.alive && u.team === 'player' && !u.acted);
+    if (!anyReady && state.settings.autoAdvance) {
+      await this.sleep(240);
+      await this.endPlayerPhase();
+    }
+  }
+
+  async endPlayerPhase() {
+    const state = this.store.getState();
+    const b = state.battle;
+    if (!b || b.turnPhase !== 'PLAYER' || this.busy) return;
+
+    this.clearSelection();
+    if (this.checkBattleOutcome()) return;
+
+    b.turnPhase = 'ENEMY';
+    this.busy = true;
+    this.store.notify();
+
+    this.uiHooks.showPhaseBanner(`TURN ${b.turn}`, 'ENEMY PHASE', 'enemy');
+    await this.sleep(540);
+
+    // Run snappy Enemy AI turns
+    const enemies = b.units.filter((u) => u.alive && u.team === 'enemy');
+    for (const enemy of enemies) {
+      if (!enemy.alive) continue;
+      await this.runEnemyAI(enemy);
+      if (this.checkBattleOutcome()) {
+        this.busy = false;
+        return;
+      }
+    }
+
+    // Advance to next Player Turn
+    await this.startNextPlayerTurn();
+    this.busy = false;
+    this.store.notify();
+  }
+
+  async runEnemyAI(enemy) {
+    const b = this.store.getState().battle;
+    const players = b.units.filter((u) => u.alive && u.team === 'player');
+    if (players.length === 0) return;
+
+    const reachable = computeReachableTiles(b, enemy);
+    let bestAction = null;
+    let bestScore = -Infinity;
+
+    // Evaluate all reachable tile + target combinations
+    for (const node of reachable.values()) {
+      const eff = getEffectiveStats(b, enemy, node.x, node.y);
+      for (const target of players) {
+        const d = manhattan(node.x, node.y, target.x, target.y);
+        if (d < eff.minRange || d > eff.maxRange) continue;
+        const preview = previewCombat(b, enemy, target, node, false);
+        let score = preview.damage * 2.2 - preview.counterDamage * 0.9;
+        if (preview.defenderAfterHp === 0) score += 38; // prioritize lethal
+        if (target.isLeader) score += 6; // pressure Candidate Leaders
+        score += eff.terrain.defBonus * 2 + eff.terrain.atkBonus * 2;
+        if (eff.terrain.burnDmg > 0) score -= 8;
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestAction = { type: 'attack', node, preview };
+        }
+      }
+    }
+
+    if (bestAction) {
+      await this.executeCombat(bestAction.preview, bestAction.node.path);
+      return;
+    }
+
+    // Otherwise advance toward nearest player or shrine
+    let bestMove = null;
+    let bestDistScore = -Infinity;
+    for (const node of reachable.values()) {
+      if (node.x === enemy.x && node.y === enemy.y) continue;
+      let minD = Infinity;
+      for (const p of players) {
+        const d = manhattan(node.x, node.y, p.x, p.y);
+        if (d < minD) minD = d;
+      }
+      const t = TERRAIN[b.grid[node.y][node.x].terrain];
+      const score = -minD * 4 + t.defBonus * 1.5 - t.burnDmg * 3;
+      if (score > bestDistScore) {
+        bestDistScore = score;
+        bestMove = node;
+      }
+    }
+
+    if (bestMove && bestMove.path.length > 1) {
+      await this.renderer.animateMove(enemy, bestMove.path, this.getSpeedMult());
+      enemy.x = bestMove.x;
+      enemy.y = bestMove.y;
+      enemy.renderX = enemy.x;
+      enemy.renderY = enemy.y;
+      await this.sleep(90);
+    }
+  }
+
+  async startNextPlayerTurn() {
+    const state = this.store.getState();
+    const b = state.battle;
+
+    // Stage 2 Defend victory check before incrementing past turnLimit
+    if (b.stage.winType === 'rout_or_defend' && b.turn >= b.turnLimit) {
+      const shrineHeld = b.units.some(
+        (u) =>
+          u.alive &&
+          u.team === 'player' &&
+          b.grid[u.y][u.x].terrain === 'shrine'
+      );
+      if (shrineHeld) {
+        this.store.addLog('Desa Kora held the Central Sacred Shrine through the siege!', 'charisma');
+        this.completeStage(true);
+        return;
+      }
+    }
+
+    b.turn += 1;
+    b.turnPhase = 'PLAYER';
+
+    // Reset statuses, tick cooldowns, apply Shrine heal, Bima regen, and Ember burn
+    for (const u of b.units) {
+      if (!u.alive) continue;
+      u.acted = false;
+      u.statuses.guardDef = 0;
+      u.statuses.rallyAtk = 0;
+      u.statuses.rallyMov = 0;
+      u.statuses.evadeBoost = 0;
+      if (u.statuses.slowTurns > 0) u.statuses.slowTurns -= 1;
+
+      if (u.team === 'player') {
+        const aura = computeAuraBuffsAt(b, u, u.x, u.y);
+        if (u.skillCooldown > 0) {
+          u.skillCooldown = Math.max(0, u.skillCooldown - 1 - aura.cdReduction);
+        }
+        const tile = b.grid[u.y][u.x];
+        const terrain = TERRAIN[tile.terrain];
+        const totalHeal = terrain.healPerTurn + aura.regen;
+        if (totalHeal > 0 && u.hp < u.maxHp) {
+          const gained = Math.min(u.maxHp - u.hp, totalHeal);
+          u.hp += gained;
+          this.renderer.spawnPopup(u.x, u.y, `+${gained} HP`, '#82E8C3');
+        }
+        if (terrain.id === 'shrine' && u.isLeader) {
+          this.store.awardCharisma(u.id, 6, 'objectives');
+          this.renderer.spawnPopup(u.x, u.y - 0.45, '+6 Shrine CHA', '#E0C482');
+        }
+        if (terrain.burnDmg > 0) {
+          const dmg = Math.min(u.hp - 1, terrain.burnDmg);
+          if (dmg > 0) {
+            u.hp -= dmg;
+            this.renderer.spawnPopup(u.x, u.y, `BURN -${dmg}`, '#E35D25');
+          }
+        }
+      } else {
+        const terrain = TERRAIN[b.grid[u.y][u.x].terrain];
+        if (terrain.burnDmg > 0 && u.hp > 1) {
+          const dmg = Math.min(u.hp - 1, terrain.burnDmg);
+          u.hp -= dmg;
+          this.renderer.spawnPopup(u.x, u.y, `BURN -${dmg}`, '#F28C28');
+        }
+      }
+    }
+
+    // Overtime / Escalation Mechanic
+    if (b.turn > b.turnLimit) {
+      b.isOvertime = true;
+      b.overtimeTurns += 1;
+      this.igniteOvertimeRing(b);
+      this.store.addLog(
+        `ASHFALL OVERTIME +${b.overtimeTurns}: Caldera ash ignites outer tiles! All fighters gain +3 ATK & +15% CRIT!`,
+        'overtime'
+      );
+      this.uiHooks.showPhaseBanner(
+        `OVERTIME +${b.overtimeTurns} · +3 ATK / +15% CRIT`,
+        'ASHFALL ESCALATION',
+        'overtime'
+      );
+    } else {
+      this.uiHooks.showPhaseBanner(`TURN ${b.turn} / ${b.turnLimit}`, 'PLAYER PHASE', 'player');
+    }
+
+    this.store.notify();
+  }
+
+  igniteOvertimeRing(battle) {
+    // Each overtime turn converts a band of outer plain tiles into Smoldering Ash ('ember')
+    const ring = Math.min(2, battle.overtimeTurns - 1);
+    for (let y = 0; y < GRID_ROWS; y++) {
+      for (let x = 0; x < GRID_COLS; x++) {
+        const onRing =
+          x === ring ||
+          x === GRID_COLS - 1 - ring ||
+          y === ring ||
+          y === GRID_ROWS - 1 - ring;
+        if (onRing && battle.grid[y][x].terrain === 'plains') {
+          battle.grid[y][x].terrain = 'ember';
+        }
+      }
+    }
+  }
+
+  checkBattleOutcome() {
+    const state = this.store.getState();
+    const b = state.battle;
+    if (!b || state.phase !== 'BATTLE') return false;
+
+    const alivePlayers = b.units.filter((u) => u.alive && u.team === 'player');
+    const aliveLeaders = alivePlayers.filter((u) => u.isLeader);
+    const aliveEnemies = b.units.filter((u) => u.alive && u.team === 'enemy');
+
+    if (alivePlayers.length === 0 || aliveLeaders.length === 0) {
+      this.completeStage(false);
+      return true;
+    }
+
+    // Rout victory (always wins!)
+    if (aliveEnemies.length === 0) {
+      this.completeStage(true);
+      return true;
+    }
+
+    // Stage 1 Seize Watch Shrine (9,1) by Candidate Leader
+    if (b.stage.winType === 'rout_or_seize') {
+      const leaderOnShrine = aliveLeaders.some(
+        (l) => b.grid[l.y][l.x].terrain === 'shrine'
+      );
+      if (leaderOnShrine) {
+        this.completeStage(true);
+        return true;
+      }
+    }
+
+    // Stage 3 Boss slain OR Candidate Leader seizes Northern Crown Shrine (5,0)
+    if (b.stage.winType === 'boss_or_seize') {
+      const bossAlive = aliveEnemies.some((e) => e.isBoss);
+      const leaderOnCrown = aliveLeaders.some((l) => l.x === 5 && l.y === 0);
+      if (!bossAlive || leaderOnCrown) {
+        this.completeStage(true);
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+  completeStage(victory) {
+    const state = this.store.getState();
+    const b = state.battle;
+    if (!b) return;
+
+    if (!victory) {
+      state.phase = 'DEFEAT';
+      this.store.notify();
+      return;
+    }
+
+    // Speed bonus Charisma to surviving leaders if cleared within turn limit!
+    if (!b.isOvertime) {
+      const survivingLeaders = b.units.filter(
+        (u) => u.alive && u.team === 'player' && u.isLeader
+      );
+      for (const l of survivingLeaders) {
+        this.store.awardCharisma(l.id, 8, 'objectives');
+      }
+      this.store.addLog('Swift Victory! Surviving Candidate Leaders earn +8 Charisma.', 'charisma');
+    }
+
+    // Let resting injured villagers recover for the next stage
+    this.store.recoverRestingVillagers();
+
+    state.stageHistory.push({
+      stageId: b.stage.id,
+      title: b.stage.title,
+      turns: b.turn,
+      overtime: b.isOvertime,
+      casualties: [...b.stageCasualties]
+    });
+
+    if (state.stageIndex >= STAGES.length - 1) {
+      state.phase = 'CORONATION';
+    } else {
+      state.phase = 'STAGE_CLEAR';
+    }
+    this.store.notify();
+  }
+}
+
+  // ---- js/engine/canvasRenderer.js ----
+// ============================================================================
+// HTML5 Canvas 2D Tactical Battlefield Renderer & Inline Animation Engine
+// ============================================================================
+
+
+
+
+class CanvasRenderer {
+  constructor(canvas, store) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.store = store;
+
+    this.tileSize = 68;
+    this.offsetX = 0;
+    this.offsetY = 0;
+    this.dpr = window.devicePixelRatio || 1;
+
+    // Inline visual effects
+    this.popups = [];
+    this.particles = [];
+    this.projectiles = [];
+    this.shakeAmp = 0;
+    this.activeAnimations = new Set();
+
+    this.rafId = null;
+    this.lastTime = performance.now();
+
+    this.handleResize();
+    window.addEventListener('resize', () => this.handleResize());
+  }
+
+  handleResize() {
+    const parent = this.canvas.parentElement;
+    if (!parent) return;
+    const rect = parent.getBoundingClientRect();
+    const availW = Math.max(320, rect.width - 20);
+    const availH = Math.max(256, rect.height - 56);
+
+    this.tileSize = Math.floor(Math.min(availW / GRID_COLS, availH / GRID_ROWS));
+    const width = this.tileSize * GRID_COLS;
+    const height = this.tileSize * GRID_ROWS;
+
+    this.dpr = window.devicePixelRatio || 1;
+    this.canvas.width = Math.round(width * this.dpr);
+    this.canvas.height = Math.round(height * this.dpr);
+    this.canvas.style.width = `${width}px`;
+    this.canvas.style.height = `${height}px`;
+  }
+
+  screenToTile(clientX, clientY) {
+    const rect = this.canvas.getBoundingClientRect();
+    const x = Math.floor((clientX - rect.left) / (rect.width / GRID_COLS));
+    const y = Math.floor((clientY - rect.top) / (rect.height / GRID_ROWS));
+    return { x, y };
+  }
+
+  start() {
+    const loop = (now) => {
+      const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+      this.lastTime = now;
+      this.updateEffects(dt);
+      this.render(now / 1000);
+      this.rafId = requestAnimationFrame(loop);
+    };
+    this.rafId = requestAnimationFrame(loop);
+  }
+
+  // ---- Inline Animation Promises ----
+
+  animateMove(unit, path, speedMult = 1) {
+    if (!path || path.length < 2) return Promise.resolve();
+    const stepMs = Math.max(36, 76 * speedMult);
+    const totalMs = stepMs * (path.length - 1);
+
+    return new Promise((resolve) => {
+      const anim = {
+        elapsed: 0,
+        duration: totalMs,
+        update(dtMs) {
+          this.elapsed += dtMs;
+          const progress = Math.min(1, this.elapsed / this.duration);
+          const scaled = progress * (path.length - 1);
+          const idx = Math.min(path.length - 2, Math.floor(scaled));
+          const frac = scaled - idx;
+          const a = path[idx];
+          const b = path[idx + 1];
+          unit.renderX = a.x + (b.x - a.x) * frac;
+          unit.renderY = a.y + (b.y - a.y) * frac;
+          if (progress >= 1) {
+            unit.renderX = path[path.length - 1].x;
+            unit.renderY = path[path.length - 1].y;
+            resolve();
+            return true;
+          }
+          return false;
+        }
+      };
+      this.activeAnimations.add(anim);
+    });
+  }
+
+  animateLunge(attacker, defender, isRanged, isSkill, speedMult = 1) {
+    const duration = Math.max(120, 210 * speedMult);
+    const startX = attacker.x;
+    const startY = attacker.y;
+    const dx = defender.x - startX;
+    const dy = defender.y - startY;
+    const dist = Math.hypot(dx, dy) || 1;
+    const lungeDist = isRanged ? 0.18 : 0.44;
+
+    if (isRanged) {
+      this.projectiles.push({
+        fromX: startX + 0.5,
+        fromY: startY + 0.5,
+        toX: defender.x + 0.5,
+        toY: defender.y + 0.5,
+        t: 0,
+        duration: duration / 1000,
+        color: isSkill ? '#F28C28' : attacker.weaponType === 'magic' ? '#E0C482' : '#FFF9F0'
+      });
+    }
+
+    return new Promise((resolve) => {
+      const anim = {
+        elapsed: 0,
+        duration,
+        update(dtMs) {
+          this.elapsed += dtMs;
+          const p = Math.min(1, this.elapsed / this.duration);
+          const curve = Math.sin(p * Math.PI);
+          attacker.renderX = startX + (dx / dist) * lungeDist * curve;
+          attacker.renderY = startY + (dy / dist) * lungeDist * curve;
+          if (p >= 1) {
+            attacker.renderX = startX;
+            attacker.renderY = startY;
+            resolve();
+            return true;
+          }
+          return false;
+        }
+      };
+      this.activeAnimations.add(anim);
+    });
+  }
+
+  spawnImpact(tileX, tileY, color = '#FFF9F0', big = false) {
+    const count = big ? 16 : 9;
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const speed = (big ? 2.8 : 1.9) * (0.6 + Math.random() * 0.8);
+      this.particles.push({
+        x: tileX + 0.5,
+        y: tileY + 0.5,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 0,
+        maxLife: big ? 0.42 : 0.28,
+        size: big ? 4.2 : 2.8,
+        color
+      });
+    }
+  }
+
+  spawnPopup(tileX, tileY, text, color = '#FFF9F0', bold = false) {
+    this.popups.push({
+      x: tileX + 0.5,
+      y: tileY + 0.25,
+      text,
+      color,
+      bold,
+      life: 0,
+      maxLife: bold ? 1.15 : 0.9
+    });
+  }
+
+  triggerShake(amount = 4) {
+    this.shakeAmp = Math.max(this.shakeAmp, amount);
+  }
+
+  updateEffects(dt) {
+    const dtMs = dt * 1000;
+    for (const anim of Array.from(this.activeAnimations)) {
+      if (anim.update(dtMs)) {
+        this.activeAnimations.delete(anim);
+      }
+    }
+
+    if (this.shakeAmp > 0.1) {
+      this.shakeAmp *= Math.pow(0.001, dt);
+    } else {
+      this.shakeAmp = 0;
+    }
+
+    for (let i = this.particles.length - 1; i >= 0; i--) {
+      const p = this.particles[i];
+      p.life += dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vx *= 0.92;
+      p.vy *= 0.92;
+      if (p.life >= p.maxLife) this.particles.splice(i, 1);
+    }
+
+    for (let i = this.projectiles.length - 1; i >= 0; i--) {
+      const pr = this.projectiles[i];
+      pr.t += dt / pr.duration;
+      if (pr.t >= 1) this.projectiles.splice(i, 1);
+    }
+
+    for (let i = this.popups.length - 1; i >= 0; i--) {
+      const pop = this.popups[i];
+      pop.life += dt;
+      pop.y -= 0.72 * dt;
+      if (pop.life >= pop.maxLife) this.popups.splice(i, 1);
+    }
+  }
+
+  // ---- Main Render Pipeline ----
+
+  render(timeSec) {
+    const state = this.store.getState();
+    const b = state.battle;
+    const ctx = this.ctx;
+    const ts = this.tileSize;
+
+    ctx.save();
+    ctx.scale(this.dpr, this.dpr);
+
+    const w = GRID_COLS * ts;
+    const h = GRID_ROWS * ts;
+    ctx.clearRect(0, 0, w, h);
+
+    if (!b) {
+      ctx.fillStyle = '#171717';
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+      return;
+    }
+
+    // Apply micro screen-shake on hit
+    if (this.shakeAmp > 0) {
+      const sx = (Math.random() - 0.5) * 2 * this.shakeAmp;
+      const sy = (Math.random() - 0.5) * 2 * this.shakeAmp;
+      ctx.translate(sx, sy);
+    }
+
+    // 1. Draw Terrain Grid
+    for (let y = 0; y < GRID_ROWS; y++) {
+      for (let x = 0; x < GRID_COLS; x++) {
+        this.drawTile(ctx, b.grid[y][x], x, y, ts, timeSec, b.isOvertime);
+      }
+    }
+
+    // 2. Draw Candidate Leader Aura Fields
+    if (state.settings.showAuras) {
+      this.drawLeaderAuras(ctx, b, ts, timeSec);
+    }
+
+    // 3. Draw Tactical Overlays (Reachable, Attackable, Support)
+    this.drawTacticalOverlays(ctx, b, ts, timeSec);
+
+    // 4. Draw Movement Path Preview
+    this.drawPathPreview(ctx, b, ts);
+
+    // 5. Draw Hover Reticle
+    if (b.hoveredTile) {
+      const { x, y } = b.hoveredTile;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 249, 240, 0.75)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x * ts + 2, y * ts + 2, ts - 4, ts - 4);
+      ctx.restore();
+    }
+
+    // 6. Draw Units (sorted slightly by Y so lower units overlap nicely)
+    const aliveUnits = b.units
+      .filter((u) => u.alive)
+      .sort((a, c) => a.renderY - c.renderY);
+    for (const unit of aliveUnits) {
+      const isSelected = b.selectedUnitId === unit.id;
+      this.drawUnit(ctx, unit, ts, timeSec, isSelected);
+    }
+
+    // 7. Draw Projectiles, Particles & Popups
+    this.drawProjectiles(ctx, ts);
+    this.drawParticles(ctx, ts);
+    this.drawPopups(ctx, ts);
+
+    ctx.restore();
+  }
+
+  drawTile(ctx, tile, x, y, ts, timeSec, isOvertime) {
+    const px = x * ts;
+    const py = y * ts;
+    const hash = ((x * 73 + y * 137) % 19) / 19;
+
+    // Base surface by terrain
+    switch (tile.terrain) {
+      case 'plains': {
+        const shade = (x + y) % 2 === 0 ? '#23211e' : '#1f1d1a';
+        ctx.fillStyle = shade;
+        ctx.fillRect(px, py, ts, ts);
+        // Subtle ash stone fleck
+        ctx.fillStyle = 'rgba(255, 249, 240, 0.03)';
+        ctx.fillRect(px + hash * (ts - 14) + 4, py + ((hash * 31) % 1) * (ts - 14) + 4, 5, 3);
+        break;
+      }
+
+      case 'forest': {
+        ctx.fillStyle = '#1b2620';
+        ctx.fillRect(px, py, ts, ts);
+        // Stylized emerald Cinder Grove canopy clusters
+        const cx = px + ts * 0.5;
+        const cy = py + ts * 0.5;
+        ctx.fillStyle = 'rgba(8, 118, 83, 0.34)';
+        ctx.beginPath();
+        ctx.arc(cx - ts * 0.14, cy + ts * 0.06, ts * 0.24, 0, Math.PI * 2);
+        ctx.arc(cx + ts * 0.15, cy + ts * 0.04, ts * 0.22, 0, Math.PI * 2);
+        ctx.arc(cx, cy - ts * 0.12, ts * 0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(15, 163, 115, 0.42)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(cx, cy - ts * 0.12, ts * 0.2, Math.PI * 1.1, Math.PI * 1.9);
+        ctx.stroke();
+        break;
+      }
+
+      case 'rock': {
+        // Elevated High Ground basalt terrace
+        ctx.fillStyle = '#2d2924';
+        ctx.fillRect(px, py, ts, ts);
+        // Raised plateau inner bevel
+        ctx.fillStyle = '#38332c';
+        ctx.fillRect(px + 4, py + 4, ts - 8, ts - 10);
+        ctx.fillStyle = 'rgba(197, 164, 93, 0.16)';
+        ctx.fillRect(px + 4, py + 4, ts - 8, 3);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+        ctx.fillRect(px + 4, py + ts - 7, ts - 8, 3);
+        // Subtle elevation chevron
+        ctx.strokeStyle = 'rgba(255, 249, 240, 0.22)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(px + ts * 0.36, py + ts * 0.58);
+        ctx.lineTo(px + ts * 0.5, py + ts * 0.42);
+        ctx.lineTo(px + ts * 0.64, py + ts * 0.58);
+        ctx.stroke();
+        break;
+      }
+
+      case 'wall': {
+        ctx.fillStyle = '#121110';
+        ctx.fillRect(px, py, ts, ts);
+        // Faceted obsidian basalt spire
+        ctx.fillStyle = '#1d1b19';
+        ctx.beginPath();
+        ctx.moveTo(px + 6, py + ts - 5);
+        ctx.lineTo(px + ts * 0.3, py + 8);
+        ctx.lineTo(px + ts * 0.72, py + 6);
+        ctx.lineTo(px + ts - 6, py + ts - 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 249, 240, 0.12)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        break;
+      }
+
+      case 'shrine': {
+        ctx.fillStyle = '#262118';
+        ctx.fillRect(px, py, ts, ts);
+        const pulse = 0.55 + 0.25 * Math.sin(timeSec * 3.1);
+        const cx = px + ts * 0.5;
+        const cy = py + ts * 0.5;
+        // Glowing gold shrine seal
+        ctx.save();
+        ctx.strokeStyle = `rgba(197, 164, 93, ${pulse})`;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(cx, py + 7);
+        ctx.lineTo(px + ts - 7, cy);
+        ctx.lineTo(cx, py + ts - 7);
+        ctx.lineTo(px + 7, cy);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(197, 164, 93, ${0.14 + 0.1 * pulse})`;
+        ctx.fill();
+
+        // Inner hearth diamond
+        ctx.fillStyle = tile.shrineOwner === 'player' ? '#0FA373' : '#C5A45D';
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 8);
+        ctx.lineTo(cx + 8, cy);
+        ctx.lineTo(cx, cy + 8);
+        ctx.lineTo(cx - 8, cy);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+        break;
+      }
+
+      case 'ember': {
+        ctx.fillStyle = '#241713';
+        ctx.fillRect(px, py, ts, ts);
+        const glow = 0.45 + 0.35 * Math.sin(timeSec * 4.5 + x * 1.3 + y);
+        ctx.strokeStyle = `rgba(242, 140, 40, ${glow})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(px + 10, py + ts * 0.35);
+        ctx.lineTo(px + ts * 0.48, py + ts * 0.54);
+        ctx.lineTo(px + ts - 10, py + ts * 0.3);
+        ctx.moveTo(px + ts * 0.48, py + ts * 0.54);
+        ctx.lineTo(px + ts * 0.58, py + ts - 10);
+        ctx.stroke();
+        ctx.fillStyle = `rgba(242, 140, 40, ${0.12 + 0.08 * glow})`;
+        ctx.fillRect(px + 2, py + 2, ts - 4, ts - 4);
+        break;
+      }
+    }
+
+    // Subtle crisp tile grid hairline
+    ctx.strokeStyle = isOvertime
+      ? 'rgba(242, 140, 40, 0.12)'
+      : 'rgba(255, 249, 240, 0.065)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(px + 0.5, py + 0.5, ts - 1, ts - 1);
+  }
+
+  drawLeaderAuras(ctx, battle, ts, timeSec) {
+    const leaders = battle.units.filter((u) => u.alive && u.team === 'player' && u.isLeader);
+    const pulse = 0.08 + 0.03 * Math.sin(timeSec * 2.5);
+
+    for (const leader of leaders) {
+      const aura = CANDIDATE_AURAS[leader.id];
+      if (!aura) continue;
+      const emphasized = battle.selectedUnitId === leader.id;
+      const alpha = emphasized ? 0.2 : pulse;
+
+      for (let y = 0; y < GRID_ROWS; y++) {
+        for (let x = 0; x < GRID_COLS; x++) {
+          const d = manhattan(leader.x, leader.y, x, y);
+          if (d === 0 || d > aura.radius) continue;
+          ctx.fillStyle = this.hexToRgba(aura.color, alpha * 0.65);
+          ctx.fillRect(x * ts + 2, y * ts + 2, ts - 4, ts - 4);
+          if (emphasized) {
+            ctx.strokeStyle = this.hexToRgba(aura.color, 0.45);
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x * ts + 3, y * ts + 3, ts - 6, ts - 6);
+          }
+        }
+      }
+    }
+  }
+
+  drawTacticalOverlays(ctx, battle, ts, timeSec) {
+    if (!battle.selectedUnitId) return;
+    const sel = battle.units.find((u) => u.id === battle.selectedUnitId);
+    if (!sel) return;
+
+    const isEnemyInspect = sel.team === 'enemy';
+    const pulse = 0.22 + 0.08 * Math.sin(timeSec * 4);
+
+    // Reachable movement tiles
+    if (!battle.pendingMove) {
+      for (const node of battle.reachableMap.values()) {
+        if (node.x === sel.x && node.y === sel.y) continue;
+        const px = node.x * ts;
+        const py = node.y * ts;
+        ctx.fillStyle = isEnemyInspect
+          ? 'rgba(242, 140, 40, 0.16)'
+          : 'rgba(15, 163, 115, 0.28)';
+        ctx.fillRect(px + 2, py + 2, ts - 4, ts - 4);
+        ctx.strokeStyle = isEnemyInspect
+          ? 'rgba(242, 140, 40, 0.45)'
+          : 'rgba(61, 212, 160, 0.55)';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(px + 2.5, py + 2.5, ts - 5, ts - 5);
+      }
+    }
+
+    // Attackable tiles (warm orange)
+    for (const key of battle.attackRangeSet) {
+      const [x, y] = key.split(',').map(Number);
+      if (!battle.pendingMove && battle.reachableMap.has(key) && !(x === sel.x && y === sel.y)) {
+        // Only paint orange border over reachable tiles if an enemy stands on it
+        const occ = battle.units.find((u) => u.alive && u.x === x && u.y === y);
+        if (!occ || occ.team === sel.team) continue;
+      }
+      const px = x * ts;
+      const py = y * ts;
+      ctx.fillStyle = `rgba(242, 140, 40, ${pulse})`;
+      ctx.fillRect(px + 2, py + 2, ts - 4, ts - 4);
+      ctx.strokeStyle = 'rgba(242, 140, 40, 0.72)';
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(px + 2.5, py + 2.5, ts - 5, ts - 5);
+    }
+
+    // Support tiles (muted gold — Mender heal, Tactician rally, Warden guard)
+    for (const key of battle.supportRangeSet) {
+      const [x, y] = key.split(',').map(Number);
+      const occ = battle.units.find((u) => u.alive && u.x === x && u.y === y);
+      if (!occ || occ.team !== 'player') continue;
+      if (occ.id === sel.id && sel.supportType !== 'guard') continue;
+      const px = x * ts;
+      const py = y * ts;
+      ctx.fillStyle = 'rgba(197, 164, 93, 0.32)';
+      ctx.fillRect(px + 2, py + 2, ts - 4, ts - 4);
+      ctx.strokeStyle = '#E0C482';
+      ctx.lineWidth = 1.8;
+      ctx.strokeRect(px + 3, py + 3, ts - 6, ts - 6);
+    }
+  }
+
+  drawPathPreview(ctx, battle, ts) {
+    if (!battle.selectedUnitId || battle.pendingMove || !battle.hoveredTile) return;
+    const sel = battle.units.find((u) => u.id === battle.selectedUnitId);
+    if (!sel || sel.team !== 'player' || sel.acted) return;
+
+    let path = null;
+    if (battle.forecast && battle.forecast.atkPos) {
+      const node = battle.reachableMap.get(
+        tileKey(battle.forecast.atkPos.x, battle.forecast.atkPos.y)
+      );
+      if (node) path = node.path;
+    } else if (battle.forecast && battle.forecast.actPos) {
+      const node = battle.reachableMap.get(
+        tileKey(battle.forecast.actPos.x, battle.forecast.actPos.y)
+      );
+      if (node) path = node.path;
+    } else {
+      const node = battle.reachableMap.get(
+        tileKey(battle.hoveredTile.x, battle.hoveredTile.y)
+      );
+      if (node) path = node.path;
+    }
+
+    if (!path || path.length < 2) return;
+
+    ctx.save();
+    ctx.strokeStyle = '#FFF9F0';
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.setLineDash([6, 5]);
+    ctx.beginPath();
+    path.forEach((pt, idx) => {
+      const cx = (pt.x + 0.5) * ts;
+      const cy = (pt.y + 0.5) * ts;
+      if (idx === 0) ctx.moveTo(cx, cy);
+      else ctx.lineTo(cx, cy);
+    });
+    ctx.stroke();
+
+    // Destination dot
+    const last = path[path.length - 1];
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#0FA373';
+    ctx.beginPath();
+    ctx.arc((last.x + 0.5) * ts, (last.y + 0.5) * ts, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  drawUnit(ctx, unit, ts, timeSec, isSelected) {
+    const cx = (unit.renderX + 0.5) * ts;
+    const cy = (unit.renderY + 0.5) * ts;
+    const r = ts * (unit.isLeader || unit.isBoss ? 0.36 : 0.31);
+
+    ctx.save();
+    if (unit.acted && unit.team === 'player') {
+      ctx.globalAlpha = 0.56;
+    }
+
+    // Selected pulse halo
+    if (isSelected) {
+      const haloR = r + 5 + Math.sin(timeSec * 6) * 2;
+      ctx.strokeStyle = unit.team === 'player' ? '#FFF9F0' : '#F28C28';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, haloR, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Drop shadow
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + r * 0.85, r * 0.9, r * 0.34, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Token body
+    let bodyFill = '#087653';
+    let rimColor = '#7EE3BD';
+    if (unit.team === 'enemy') {
+      bodyFill = unit.isBoss ? '#6E2216' : '#3E2118';
+      rimColor = unit.isBoss ? '#F28C28' : '#E07A3A';
+    } else if (unit.isLeader) {
+      const aura = CANDIDATE_AURAS[unit.id];
+      bodyFill = '#1D332B';
+      rimColor = aura ? aura.color : '#C5A45D';
+    }
+
+    ctx.fillStyle = bodyFill;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Rim & Leader double-ring
+    ctx.strokeStyle = rimColor;
+    ctx.lineWidth = unit.isLeader || unit.isBoss ? 2.8 : 2;
+    ctx.stroke();
+
+    if (unit.isLeader) {
+      ctx.strokeStyle = '#FFF9F0';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r - 3.5, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Golden Crown crest above Candidate Leader token
+      ctx.fillStyle = '#E0C482';
+      ctx.beginPath();
+      ctx.moveTo(cx - 8, cy - r + 1);
+      ctx.lineTo(cx - 6, cy - r - 6);
+      ctx.lineTo(cx - 2, cy - r - 2);
+      ctx.lineTo(cx, cy - r - 8);
+      ctx.lineTo(cx + 2, cy - r - 2);
+      ctx.lineTo(cx + 6, cy - r - 6);
+      ctx.lineTo(cx + 8, cy - r + 1);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    if (unit.isBoss) {
+      // Warlord twin horns
+      ctx.fillStyle = '#F28C28';
+      ctx.beginPath();
+      ctx.moveTo(cx - 9, cy - r + 2);
+      ctx.lineTo(cx - 12, cy - r - 7);
+      ctx.lineTo(cx - 4, cy - r - 1);
+      ctx.moveTo(cx + 9, cy - r + 2);
+      ctx.lineTo(cx + 12, cy - r - 7);
+      ctx.lineTo(cx + 4, cy - r - 1);
+      ctx.fill();
+    }
+
+    // Class Glyph & Crisp Role Lettering
+    ctx.fillStyle = '#FFF9F0';
+    ctx.font = `700 ${Math.max(10, Math.round(ts * 0.19))}px "JetBrains Mono", monospace`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(unit.glyph, cx, cy - 1);
+
+    // Status indicators (Buff / Guard / Slow)
+    if (unit.statuses.guardDef > 0) {
+      ctx.strokeStyle = '#E0C482';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + 3, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Skill-ready gold pip (top right of player token)
+    if (unit.team === 'player' && unit.skill && unit.skillCooldown === 0 && !unit.acted) {
+      ctx.fillStyle = '#F28C28';
+      ctx.beginPath();
+      ctx.arc(cx + r * 0.72, cy - r * 0.68, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#171717';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // Compact bottom HP bar
+    const barW = ts * 0.74;
+    const barH = 5;
+    const bx = cx - barW / 2;
+    const by = cy + r + 3;
+    const ratio = Math.max(0, Math.min(1, unit.hp / unit.maxHp));
+
+    ctx.fillStyle = 'rgba(15, 14, 13, 0.92)';
+    ctx.fillRect(bx - 1, by - 1, barW + 2, barH + 2);
+    ctx.fillStyle =
+      unit.team === 'player'
+        ? ratio > 0.35
+          ? '#0FA373'
+          : '#F28C28'
+        : '#E35D25';
+    ctx.fillRect(bx, by, barW * ratio, barH);
+
+    ctx.restore();
+  }
+
+  drawProjectiles(ctx, ts) {
+    for (const pr of this.projectiles) {
+      const x = (pr.fromX + (pr.toX - pr.fromX) * pr.t) * ts;
+      const y = (pr.fromY + (pr.toY - pr.fromY) * pr.t) * ts;
+      const tx = (pr.fromX + (pr.toX - pr.fromX) * Math.max(0, pr.t - 0.25)) * ts;
+      const ty = (pr.fromY + (pr.toY - pr.fromY) * Math.max(0, pr.t - 0.25)) * ts;
+
+      ctx.save();
+      ctx.strokeStyle = pr.color;
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFF9F0';
+      ctx.beginPath();
+      ctx.arc(x, y, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  drawParticles(ctx, ts) {
+    for (const p of this.particles) {
+      const alpha = Math.max(0, 1 - p.life / p.maxLife);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x * ts, p.y * ts, p.size * (0.4 + 0.6 * alpha), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  drawPopups(ctx, ts) {
+    for (const pop of this.popups) {
+      const alpha = Math.min(1, (1 - pop.life / pop.maxLife) * 1.6);
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.font = `${pop.bold ? 800 : 700} ${pop.bold ? 15 : 12.5}px "JetBrains Mono", monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = 'rgba(18, 17, 15, 0.92)';
+      ctx.strokeText(pop.text, pop.x * ts, pop.y * ts);
+      ctx.fillStyle = pop.color;
+      ctx.fillText(pop.text, pop.x * ts, pop.y * ts);
+      ctx.restore();
+    }
+  }
+
+  hexToRgba(hex, alpha) {
+    const clean = hex.replace('#', '');
+    const num = parseInt(clean, 16);
+    const r = (num >> 16) & 255;
+    const g = (num >> 8) & 255;
+    const b = num & 255;
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+}
+
+  // ---- js/ui/draftModal.js ----
+// ============================================================================
+// Pre-Battle Drafting & Mandatory Class Assignment Modal
+// Enforces: Free choice across 16 villagers, EVERY one of 8 classes filled (2 each)
+// ============================================================================
+
+
+
+class DraftModalController {
+  constructor(store, onStartBattle) {
+    this.store = store;
+    this.onStartBattle = onStartBattle;
+
+    this.elModal = document.getElementById('draft-modal');
+    this.elQuotaGrid = document.getElementById('class-quota-grid');
+    this.elQuotaStatus = document.getElementById('quota-status-pill');
+    this.elSquadsGrid = document.getElementById('draft-squads-grid');
+    this.elValidationMsg = document.getElementById('draft-validation-msg');
+
+    this.btnAutoAssign = document.getElementById('btn-auto-assign');
+    this.btnShuffle = document.getElementById('btn-shuffle-assign');
+    this.btnNewCampaign = document.getElementById('btn-new-campaign');
+    this.btnStart = document.getElementById('btn-start-battle');
+    this.btnClose = document.getElementById('btn-close-draft');
+
+    this.bindEvents();
+  }
+
+  bindEvents() {
+    this.btnAutoAssign.addEventListener('click', () => {
+      this.store.autoAssignClasses(false);
+    });
+
+    this.btnShuffle.addEventListener('click', () => {
+      this.store.autoAssignClasses(true);
+    });
+
+    if (this.btnNewCampaign) {
+      this.btnNewCampaign.addEventListener('click', () => {
+        this.store.resetCampaign(true);
+      });
+    }
+
+    this.btnStart.addEventListener('click', () => {
+      const validation = this.store.getDraftValidation();
+      if (!validation.valid) return;
+      this.hide();
+      const state = this.store.getState();
+      this.onStartBattle(state.campaignStarted ? state.stageIndex : 0);
+    });
+
+    this.btnClose.addEventListener('click', () => {
+      const state = this.store.getState();
+      if (state.campaignStarted) {
+        state.phase = 'BATTLE';
+        this.hide();
+        this.store.notify();
+      }
+    });
+
+    this.elSquadsGrid.addEventListener('change', (ev) => {
+      const target = ev.target;
+      if (target.dataset.role === 'class-select') {
+        this.store.setVillagerClass(target.dataset.villagerId, target.value);
+      } else if (target.dataset.role === 'squad-select') {
+        this.store.setVillagerSquad(target.dataset.villagerId, target.value);
+      }
+    });
+  }
+
+  show() {
+    this.elModal.classList.remove('hidden');
+  }
+
+  hide() {
+    this.elModal.classList.add('hidden');
+  }
+
+  render(state) {
+    if (state.phase !== 'DRAFT') {
+      this.hide();
+      return;
+    }
+    this.show();
+
+    const validation = this.store.getDraftValidation();
+    const lockedMidBattle = state.campaignStarted && state.battle !== null;
+
+    // 1. Render 8-class quota bar
+    this.elQuotaStatus.textContent = `${validation.filledClasses} / ${validation.totalClasses} Classes Filled`;
+    this.elQuotaStatus.className = `quota-status ${validation.valid ? 'valid' : 'invalid'}`;
+
+    this.elQuotaGrid.innerHTML = CLASS_LIST.map((cls) => {
+      const count = validation.counts[cls.id] || 0;
+      let statusCls = 'under';
+      if (count === REQUIRED_PER_CLASS) statusCls = 'filled';
+      else if (count > REQUIRED_PER_CLASS) statusCls = 'over';
+      return `
+        <div class="quota-slot ${statusCls}" title="${cls.name} — ${cls.role}: ${cls.skill.desc}">
+          <div class="quota-slot-top">
+            <span class="quota-class-name">${cls.name}</span>
+            <span class="quota-count">${count}/${REQUIRED_PER_CLASS}</span>
+          </div>
+          <span class="quota-role-hint">${cls.role}</span>
+        </div>
+      `;
+    }).join('');
+
+    // 2. Render 4 Candidate Leader Squads
+    const leaders = state.roster.filter((v) => v.isLeader);
+
+    this.elSquadsGrid.innerHTML = leaders
+      .map((leader) => {
+        const aura = CANDIDATE_AURAS[leader.id];
+        const members = state.roster.filter(
+          (v) => v.id === leader.id || (!v.isLeader && v.squadLeaderId === leader.id)
+        );
+
+        const rowsHtml = members
+          .map((v) => {
+            const classOptions = [
+              `<option value="">— Assign Class —</option>`,
+              ...CLASS_LIST.map((cls) => {
+                const selected = v.classId === cls.id ? 'selected' : '';
+                const count = validation.counts[cls.id] || 0;
+                const tag = count === REQUIRED_PER_CLASS && v.classId !== cls.id ? ' (Full)' : '';
+                return `<option value="${cls.id}" ${selected}>${cls.name}${tag}</option>`;
+              })
+            ].join('');
+
+            const squadCell = v.isLeader
+              ? `<div class="leader-fixed-tag">Leader ${v.leaderIndex}</div>`
+              : `<select class="draft-select" data-role="squad-select" data-villager-id="${v.id}" ${
+                  lockedMidBattle ? 'disabled' : ''
+                } aria-label="Squad for ${v.name}">
+                  ${leaders
+                    .map(
+                      (l) =>
+                        `<option value="${l.id}" ${
+                          v.squadLeaderId === l.id ? 'selected' : ''
+                        }>Squad ${l.leaderIndex}: ${l.name.split(' ')[0]}</option>`
+                    )
+                    .join('')}
+                </select>`;
+
+            const statusBadge =
+              v.status === 'INJURED'
+                ? `<span class="status-pill injured">INJURED</span>`
+                : v.status === 'FALLEN'
+                ? `<span class="status-pill fallen">FALLEN</span>`
+                : '';
+
+            const clsInfo = v.classId ? CLASSES[v.classId] : null;
+            const subline = clsInfo
+              ? `${v.trait} · ${clsInfo.skill.name}`
+              : `${v.epithet} · ${v.trait}`;
+
+            return `
+              <div class="villager-row ${v.isLeader ? 'is-leader' : ''} ${
+              !v.classId ? 'unassigned' : ''
+            }">
+                <div class="villager-info">
+                  <div class="villager-name-line">
+                    <span>${v.name}</span>
+                    ${v.isLeader ? `<span class="leader-crown-pill">CANDIDATE</span>` : ''}
+                    ${statusBadge}
+                  </div>
+                  <div class="villager-trait">${subline}</div>
+                </div>
+                <select class="draft-select ${!v.classId ? 'missing' : ''}" data-role="class-select" data-villager-id="${
+              v.id
+            }" ${lockedMidBattle ? 'disabled' : ''} aria-label="Class for ${v.name}">
+                  ${classOptions}
+                </select>
+                ${squadCell}
+              </div>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="squad-column">
+            <div class="squad-header">
+              <div class="squad-leader-title">
+                <span class="squad-badge" style="background:${aura.color}"></span>
+                <span class="squad-name">Squad ${leader.leaderIndex} · ${leader.name}</span>
+              </div>
+              <span class="squad-aura-tag">${aura.name}: ${aura.short}</span>
+            </div>
+            ${rowsHtml}
+          </div>
+        `;
+      })
+      .join('');
+
+    // 3. Validation Footer & Buttons
+    const nextStage = STAGES[state.stageIndex] || STAGES[0];
+    this.btnAutoAssign.disabled = lockedMidBattle;
+    this.btnShuffle.disabled = lockedMidBattle;
+
+    if (lockedMidBattle) {
+      this.btnClose.classList.remove('hidden');
+      if (this.btnNewCampaign) this.btnNewCampaign.classList.remove('hidden');
+      this.btnStart.classList.add('hidden');
+      this.elValidationMsg.className = 'validation-msg ok';
+      this.elValidationMsg.textContent =
+        'Battle in progress (auto-saved offline) — viewing active 16-villager Tribunal roster.';
+    } else {
+      this.btnClose.classList.add('hidden');
+      if (this.btnNewCampaign) this.btnNewCampaign.classList.add('hidden');
+      this.btnStart.classList.remove('hidden');
+      this.btnStart.disabled = !validation.valid;
+      this.btnStart.textContent = `Deploy to Stage ${nextStage.index + 1}: ${nextStage.title}`;
+
+      if (validation.valid) {
+        this.elValidationMsg.className = 'validation-msg ok';
+        this.elValidationMsg.textContent =
+          'All 8 core classes are filled (2 villagers each). Desa Kora is ready to march!';
+      } else {
+        this.elValidationMsg.className = 'validation-msg warn';
+        const previewIssues = validation.issues.slice(0, 4).join(' · ');
+        this.elValidationMsg.textContent = `Mandatory class rule: ${previewIssues}${
+          validation.issues.length > 4 ? ' …' : ''
+        }`;
+      }
+    }
+  }
+}
+
+  // ---- js/ui/hud.js ----
+// ============================================================================
+// Battle HUD Controller — Top Bar, Candidate Standings, Unit/Terrain Inspector,
+// Tactical Combat Forecast, Floating Action Bar, and Phase Banners
+// ============================================================================
+
+
+
+
+class HudController {
+  constructor(store, engine) {
+    this.store = store;
+    this.engine = engine;
+    this.bannerTimer = null;
+
+    // Top bar elements
+    this.elStageBadge = document.getElementById('stage-badge');
+    this.elStageName = document.getElementById('stage-name');
+    this.elObjective = document.getElementById('stage-objective');
+    this.elTurnTracker = document.getElementById('turn-tracker');
+    this.elTurnCount = document.getElementById('turn-count');
+    this.elOvertimeBadge = document.getElementById('overtime-badge');
+    this.elPhaseIndicator = document.getElementById('phase-indicator');
+
+    this.btnSpeed = document.getElementById('btn-speed');
+    this.btnAutoAdvance = document.getElementById('btn-auto-advance');
+    this.btnAuras = document.getElementById('btn-auras');
+    this.btnOpenDraft = document.getElementById('btn-open-draft');
+    this.btnEndTurn = document.getElementById('btn-end-turn');
+
+    // Left rail
+    this.elCandidateList = document.getElementById('candidate-list');
+    this.elTileCoords = document.getElementById('tile-coords');
+    this.elTerrainInspector = document.getElementById('terrain-inspector');
+
+    // Right rail
+    this.elRosterAlive = document.getElementById('roster-alive-count');
+    this.elUnitInspector = document.getElementById('unit-inspector');
+    this.elForecastTag = document.getElementById('forecast-tag');
+    this.elCombatForecast = document.getElementById('combat-forecast');
+    this.elCasualtyTag = document.getElementById('stage-casualty-tag');
+    this.elCombatLog = document.getElementById('combat-log');
+
+    // Floating action bar & phase banner
+    this.elActionBar = document.getElementById('unit-action-bar');
+    this.btnActionSkill = document.getElementById('btn-action-skill');
+    this.elActionSkillLabel = document.getElementById('action-skill-label');
+    this.btnActionWait = document.getElementById('btn-action-wait');
+    this.btnActionUndo = document.getElementById('btn-action-undo');
+
+    this.elBanner = document.getElementById('phase-banner');
+    this.elBannerSub = document.getElementById('phase-banner-sub');
+    this.elBannerTitle = document.getElementById('phase-banner-title');
+
+    this.bindEvents();
+  }
+
+  bindEvents() {
+    this.btnSpeed.addEventListener('click', () => this.store.toggleSpeed());
+    this.btnAutoAdvance.addEventListener('click', () => this.store.toggleAutoAdvance());
+    this.btnAuras.addEventListener('click', () => this.store.toggleShowAuras());
+    this.btnOpenDraft.addEventListener('click', () => {
+      const state = this.store.getState();
+      if (state.phase === 'BATTLE') {
+        state.phase = 'DRAFT';
+        this.store.notify();
+      }
+    });
+    this.btnEndTurn.addEventListener('click', () => this.engine.endPlayerPhase());
+
+    this.btnActionSkill.addEventListener('click', () => this.engine.toggleSkillArmed());
+    this.btnActionWait.addEventListener('click', () => this.engine.waitSelectedUnit());
+    this.btnActionUndo.addEventListener('click', () => this.engine.clearSelection());
+
+    this.elCandidateList.addEventListener('click', (ev) => {
+      const card = ev.target.closest('.candidate-card');
+      if (!card) return;
+      const leaderId = card.dataset.leaderId;
+      if (leaderId) this.engine.selectUnit(leaderId);
+    });
+  }
+
+  showPhaseBanner(subText, titleText, variant = 'player') {
+    if (this.bannerTimer) clearTimeout(this.bannerTimer);
+    this.elBannerSub.textContent = subText;
+    this.elBannerTitle.textContent = titleText;
+    this.elBanner.className = `phase-banner ${variant}`;
+    const duration = this.store.getState().settings.speed === 2 ? 620 : 920;
+    this.bannerTimer = setTimeout(() => {
+      this.elBanner.classList.add('hidden');
+    }, duration);
+  }
+
+  render(state) {
+    const b = state.battle;
+
+    // Turbo control toggles
+    this.btnSpeed.textContent = `${state.settings.speed}x`;
+    this.btnSpeed.classList.toggle('active', state.settings.speed === 2);
+    this.btnAutoAdvance.classList.toggle('active', state.settings.autoAdvance);
+    this.btnAuras.classList.toggle('active', state.settings.showAuras);
+
+    // Roster health & live turn readiness summary
+    const healthy = state.roster.filter((v) => v.status === 'READY').length;
+    const injured = state.roster.filter((v) => v.status === 'INJURED').length;
+    const fallen = state.roster.filter((v) => v.status === 'FALLEN').length;
+    if (b) {
+      const deployed = b.units.filter((u) => u.alive && u.team === 'player');
+      const readyNow = deployed.filter((u) => !u.acted).length;
+      this.elRosterAlive.textContent = `${readyNow}/${deployed.length} Ready · ${16 - fallen}/16 Alive`;
+    } else {
+      this.elRosterAlive.textContent = `${healthy} Ready · ${16 - fallen}/16 Alive`;
+    }
+    this.elCasualtyTag.textContent =
+      fallen > 0 ? `${injured} Inj · ${fallen} Fallen` : `${injured} Injured`;
+
+    // Candidate Leaders Standings (always visible!)
+    this.renderCandidateStandings(state);
+
+    if (!b) return;
+
+    // Top bar stage & turn
+    this.elStageBadge.textContent = `STAGE ${b.stage.index + 1}/${STAGES.length}`;
+    this.elStageName.textContent = b.stage.title;
+    this.elObjective.textContent = b.stage.objectiveText;
+    this.elTurnCount.textContent = `${b.turn} / ${b.turnLimit}`;
+    this.elTurnTracker.classList.toggle('overtime', b.isOvertime);
+    this.elOvertimeBadge.classList.toggle('hidden', !b.isOvertime);
+    if (b.isOvertime) {
+      this.elOvertimeBadge.textContent = `OVERTIME +${b.overtimeTurns}`;
+    }
+
+    const isPlayer = b.turnPhase === 'PLAYER';
+    this.elPhaseIndicator.textContent = isPlayer ? 'PLAYER PHASE' : 'ENEMY PHASE';
+    this.elPhaseIndicator.className = `phase-indicator ${isPlayer ? 'player' : 'enemy'}`;
+    this.btnEndTurn.disabled = !isPlayer || this.engine.busy;
+
+    this.renderTerrainInspector(b);
+    this.renderUnitInspector(b);
+    this.renderForecast(b);
+    this.renderActionBar(b);
+    this.renderCombatLog(b);
+  }
+
+  renderCandidateStandings(state) {
+    const standings = this.store.getCandidateStandings();
+    const maxScore = Math.max(25, ...standings.map((s) => s.score.total));
+    const b = state.battle;
+
+    this.elCandidateList.innerHTML = standings
+      .map(({ leader, aura, score }, rankIdx) => {
+        const unit = b ? b.units.find((u) => u.id === leader.id) : null;
+        const hpStr = unit
+          ? unit.alive
+            ? `HP ${unit.hp}/${unit.maxHp}`
+            : 'RETREATED'
+          : leader.status;
+        const pct = Math.min(100, Math.round((score.total / maxScore) * 100));
+        const isLeading = rankIdx === 0 && score.total > 0;
+        const isDown = unit && !unit.alive;
+
+        return `
+          <div class="candidate-card ${isLeading ? 'leading' : ''} ${
+          isDown ? 'injured' : ''
+        }" data-leader-id="${leader.id}">
+            <div class="candidate-top">
+              <div class="candidate-identity">
+                <span class="leader-dot" style="background:${aura.color}"></span>
+                <span class="candidate-name">${leader.name}${
+          isLeading ? '<span class="candidate-rank-crown">★</span>' : ''
+        }</span>
+              </div>
+              <span class="charisma-score">${score.total} CHA</span>
+            </div>
+            <div class="candidate-meta">
+              <span>${unit ? unit.className : leader.classId || 'Unassigned'}</span>
+              <span>${hpStr}</span>
+            </div>
+            <div class="candidate-aura-line">
+              <strong>${aura.name}:</strong> ${aura.short}
+            </div>
+            <div class="charisma-bar-track">
+              <div class="charisma-bar-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  renderTerrainInspector(battle) {
+    const h = battle.hoveredTile;
+    if (!h) {
+      this.elTileCoords.textContent = '—';
+      this.elTerrainInspector.innerHTML =
+        '<div class="empty-hint">Hover any tile to inspect terrain cover, elevation, and active Candidate Leader auras.</div>';
+      return;
+    }
+
+    const tile = battle.grid[h.y][h.x];
+    const terrain = TERRAIN[tile.terrain];
+    this.elTileCoords.textContent = `(${h.x}, ${h.y})`;
+
+    // Preview which Candidate Leader auras reach this tile
+    const dummyPlayer = { team: 'player', isLeader: true };
+    const auraPreview = computeAuraBuffsAt(battle, dummyPlayer, h.x, h.y);
+
+    const tags = [];
+    if (terrain.defBonus) tags.push(`<span class="mini-pill emerald">+${terrain.defBonus} DEF</span>`);
+    if (terrain.atkBonus) tags.push(`<span class="mini-pill gold">+${terrain.atkBonus} ATK</span>`);
+    if (terrain.avoBonus) tags.push(`<span class="mini-pill emerald">+${terrain.avoBonus}% AVO</span>`);
+    if (terrain.rangeBonus) tags.push(`<span class="mini-pill gold">+1 Ranged Range</span>`);
+    if (terrain.healPerTurn) tags.push(`<span class="mini-pill gold">+${terrain.healPerTurn} HP/turn</span>`);
+    if (terrain.burnDmg) tags.push(`<span class="mini-pill orange">-${terrain.burnDmg} Burn</span>`);
+    for (const a of auraPreview.activeAuras) {
+      tags.push(`<span class="mini-pill gold">Aura: ${a.auraName}</span>`);
+    }
+
+    this.elTerrainInspector.innerHTML = `
+      <div class="terrain-name-row">
+        <span class="terrain-title">${terrain.name}</span>
+        <span class="terrain-cost">${terrain.passable ? `MOV ${terrain.moveCost}` : 'IMPASSABLE'}</span>
+      </div>
+      <div style="font-size:11.5px; color:var(--cream-soft);">${terrain.desc}</div>
+      ${tags.length ? `<div class="terrain-tags">${tags.join('')}</div>` : ''}
+    `;
+  }
+
+  renderUnitInspector(battle) {
+    let unit = battle.selectedUnitId
+      ? battle.units.find((u) => u.id === battle.selectedUnitId && u.alive)
+      : null;
+
+    // If nothing selected, show hovered unit
+    if (!unit && battle.hoveredTile) {
+      unit = getUnitAt(battle, battle.hoveredTile.x, battle.hoveredTile.y);
+    }
+
+    if (!unit) {
+      this.elUnitInspector.innerHTML =
+        '<div class="empty-hint">Click any villager to move &amp; act, or click an enemy to inspect their threat range.</div>';
+      return;
+    }
+
+    const eff = getEffectiveStats(battle, unit, unit.x, unit.y);
+    const hpPct = Math.round((unit.hp / unit.maxHp) * 100);
+    const cardType = unit.team === 'enemy' ? 'enemy' : unit.isLeader ? 'leader' : 'ally';
+
+    const auraBadges = eff.aura.activeAuras
+      .map((a) => `<span class="mini-pill gold">${a.auraName}</span>`)
+      .join('');
+    const bondBadge = eff.aura.squadBond
+      ? `<span class="mini-pill emerald">Squad Bond (+1/+1)</span>`
+      : '';
+    const overtimeBadge = battle.isOvertime
+      ? `<span class="mini-pill orange">Overtime (+3 ATK/+15% CRIT)</span>`
+      : '';
+
+    const skillBlock = unit.skill
+      ? `
+        <div class="skill-box">
+          <div class="skill-box-head">
+            <span class="skill-name">${unit.skill.name}</span>
+            <span class="skill-cd">${
+              unit.skillCooldown === 0 ? 'READY' : `CD: ${unit.skillCooldown}t`
+            }</span>
+          </div>
+          <div class="skill-desc">${unit.skill.desc}</div>
+        </div>
+      `
+      : '';
+
+    const leaderAuraInfo =
+      unit.isLeader && CANDIDATE_AURAS[unit.id]
+        ? `<div style="margin-top:6px; font-size:11px; color:var(--gold-bright);">Passive Aura: <strong>${CANDIDATE_AURAS[unit.id].name}</strong> (${CANDIDATE_AURAS[unit.id].short})</div>`
+        : '';
+
+    this.elUnitInspector.innerHTML = `
+      <div class="unit-card ${cardType}">
+        <div class="unit-header-row">
+          <div>
+            <div class="unit-name">${unit.name}</div>
+            <div class="unit-role">${unit.className} · ${
+      unit.weaponType === 'magic' ? 'Magic' : 'Physical'
+    } · Rng ${eff.minRange}${eff.maxRange > eff.minRange ? `–${eff.maxRange}` : ''}</div>
+          </div>
+          <span class="mini-pill ${unit.acted ? '' : 'emerald'}">${
+      unit.team === 'enemy' ? (unit.isBoss ? 'BOSS' : 'FOE') : unit.acted ? 'ACTED' : 'READY'
+    }</span>
+        </div>
+
+        <div class="unit-hp-bar">
+          <div class="hp-label-row">
+            <span>HP</span>
+            <span>${unit.hp} / ${unit.maxHp}</span>
+          </div>
+          <div class="hp-track">
+            <div class="hp-fill ${unit.team === 'player' ? 'ally' : 'enemy'}" style="width:${hpPct}%"></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">ATK</span>
+            <span class="stat-val ${eff.atk > unit.atk ? 'buffed' : ''}">${eff.atk}</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">DEF</span>
+            <span class="stat-val ${eff.def > unit.def ? 'buffed' : ''}">${eff.def}</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">MOV</span>
+            <span class="stat-val ${eff.mov > unit.mov ? 'buffed' : ''}">${eff.mov}</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">CRIT</span>
+            <span class="stat-val ${eff.crit > unit.crit ? 'buffed' : ''}">${eff.crit}%</span>
+          </div>
+        </div>
+
+        ${leaderAuraInfo}
+        ${
+          auraBadges || bondBadge || overtimeBadge
+            ? `<div class="terrain-tags">${auraBadges}${bondBadge}${overtimeBadge}</div>`
+            : ''
+        }
+        ${skillBlock}
+      </div>
+    `;
+  }
+
+  renderForecast(battle) {
+    const f = battle.forecast;
+    if (!f) {
+      this.elForecastTag.textContent = 'STANDBY';
+      this.elCombatForecast.innerHTML =
+        '<div class="empty-hint">Select a ready villager and hover an enemy in orange range (or an ally for Mender/Tactician) to preview combat, auras, and Charisma.</div>';
+      return;
+    }
+
+    if (f.kind === 'support') {
+      this.elForecastTag.textContent = f.skillName.toUpperCase();
+      let details = '';
+      if (f.supportType === 'heal') {
+        details = `
+          <div class="forecast-metrics">
+            <div class="forecast-metric"><span>HEAL</span><strong class="emerald">+${f.healAmount}</strong></div>
+            <div class="forecast-metric"><span>TARGET HP</span><strong>${f.target.hp}→${f.targetAfterHp}</strong></div>
+            <div class="forecast-metric"><span>CHARISMA</span><strong class="gold">+${f.charismaGain}</strong></div>
+          </div>
+        `;
+      } else if (f.supportType === 'rally') {
+        details = `
+          <div class="forecast-metrics">
+            <div class="forecast-metric"><span>ALLIES</span><strong class="gold">${f.affectedCount}</strong></div>
+            <div class="forecast-metric"><span>BUFF</span><strong class="emerald">+${f.atkBonus} ATK${f.movBonus ? '/+1M' : ''}</strong></div>
+            <div class="forecast-metric"><span>CHARISMA</span><strong class="gold">+${f.charismaGain}</strong></div>
+          </div>
+        `;
+      } else {
+        details = `
+          <div class="forecast-metrics">
+            <div class="forecast-metric"><span>SHIELDED</span><strong class="gold">${f.affectedCount}</strong></div>
+            <div class="forecast-metric"><span>DEF BUFF</span><strong class="emerald">+${f.guardDef} DEF</strong></div>
+            <div class="forecast-metric"><span>CHARISMA</span><strong class="gold">+${f.charismaGain}</strong></div>
+          </div>
+        `;
+      }
+
+      this.elCombatForecast.innerHTML = `
+        <div class="forecast-card">
+          <div class="forecast-versus">
+            <div class="forecast-side"><div class="forecast-unit-name">${f.actor.name}</div></div>
+            <div class="forecast-vs-badge">${f.skillName}</div>
+            <div class="forecast-side right"><div class="forecast-unit-name">${f.target.name}</div></div>
+          </div>
+          ${details}
+        </div>
+      `;
+      return;
+    }
+
+    // Combat Forecast
+    this.elForecastTag.textContent = f.skillActive ? f.skillName.toUpperCase() : 'STRIKE';
+    const extras = [];
+    if (f.knockbackInfo) {
+      extras.push(
+        f.knockbackInfo.blocked
+          ? `<span class="mini-pill orange">Crash +4 DMG</span>`
+          : `<span class="mini-pill gold">Knockback 1</span>`
+      );
+    }
+    if (f.splashTargets.length > 0) {
+      extras.push(
+        `<span class="mini-pill orange">Splash ×${f.splashTargets.length}</span>`
+      );
+    }
+    if (f.charismaGain > 0) {
+      extras.push(`<span class="mini-pill gold">+${f.charismaGain} Charisma</span>`);
+    }
+    for (const a of f.aEff.aura.activeAuras) {
+      extras.push(`<span class="mini-pill emerald">${a.auraName}</span>`);
+    }
+
+    this.elCombatForecast.innerHTML = `
+      <div class="forecast-card">
+        <div class="forecast-versus">
+          <div class="forecast-side">
+            <div class="forecast-unit-name">${f.attacker.name}</div>
+            <div class="forecast-hp-proj">HP ${f.attacker.hp} → <span class="${
+      f.attackerAfterHp === 0 ? 'lethal' : ''
+    }">${f.attackerAfterHp}</span></div>
+          </div>
+          <div class="forecast-vs-badge">VS</div>
+          <div class="forecast-side right">
+            <div class="forecast-unit-name">${f.defender.name}</div>
+            <div class="forecast-hp-proj">HP ${f.defender.hp} → <span class="${
+      f.defenderAfterHp === 0 ? 'lethal' : ''
+    }">${f.defenderAfterHp === 0 ? 'KO!' : f.defenderAfterHp}</span></div>
+          </div>
+        </div>
+
+        <div class="forecast-metrics">
+          <div class="forecast-metric">
+            <span>DMG</span>
+            <strong class="orange">${f.totalPrimaryDmg}</strong>
+          </div>
+          <div class="forecast-metric">
+            <span>HIT / CRIT</span>
+            <strong class="gold">${f.hitChance}% / ${f.critChance}%</strong>
+          </div>
+          <div class="forecast-metric">
+            <span>COUNTER</span>
+            <strong>${f.canCounter ? `-${f.counterDamage}` : 'NONE'}</strong>
+          </div>
+        </div>
+
+        ${extras.length ? `<div class="terrain-tags">${extras.join('')}</div>` : ''}
+      </div>
+    `;
+  }
+
+  renderActionBar(battle) {
+    const sel = battle.selectedUnitId
+      ? battle.units.find((u) => u.id === battle.selectedUnitId && u.alive)
+      : null;
+
+    const show =
+      battle.turnPhase === 'PLAYER' &&
+      !this.engine.busy &&
+      sel &&
+      sel.team === 'player' &&
+      !sel.acted;
+
+    this.elActionBar.classList.toggle('hidden', !show);
+    if (!show) return;
+
+    const canSkill = Boolean(sel.skill && sel.skillCooldown === 0);
+    this.btnActionSkill.disabled = !canSkill;
+    this.btnActionSkill.classList.toggle('armed', battle.skillArmed);
+    this.elActionSkillLabel.textContent = sel.skill
+      ? canSkill
+        ? sel.skill.name
+        : `${sel.skill.name} (${sel.skillCooldown}t)`
+      : 'No Skill';
+
+    this.btnActionUndo.querySelector('span:last-child').textContent = battle.pendingMove
+      ? 'Undo Move'
+      : 'Deselect';
+  }
+
+  renderCombatLog(battle) {
+    this.elCombatLog.innerHTML = battle.combatLog
+      .slice(0, 14)
+      .map(
+        (entry) =>
+          `<div class="log-entry ${entry.kind}">${
+            entry.turn ? `<strong style="color:var(--cream-muted); margin-right:4px;">T${entry.turn}</strong>` : ''
+          }${entry.text}</div>`
+      )
+      .join('');
+  }
+}
+
+  // ---- js/ui/coronationModal.js ----
+// ============================================================================
+// Stage Clear Intermission, Defeat Screen & Chieftain Coronation Ending Modal
+// ============================================================================
+
+
+
+class OutcomeModalController {
+  constructor(store, onNextStage, onRetryStage, onNewCampaign) {
+    this.store = store;
+    this.onNextStage = onNextStage;
+    this.onRetryStage = onRetryStage;
+    this.onNewCampaign = onNewCampaign;
+
+    this.elModal = document.getElementById('outcome-modal');
+    this.elEyebrow = document.getElementById('outcome-eyebrow');
+    this.elTitle = document.getElementById('outcome-title');
+    this.elSubtitle = document.getElementById('outcome-subtitle');
+    this.elBody = document.getElementById('outcome-body');
+    this.elNote = document.getElementById('outcome-note');
+    this.elActions = document.getElementById('outcome-actions');
+  }
+
+  hide() {
+    this.elModal.classList.add('hidden');
+  }
+
+  show() {
+    this.elModal.classList.remove('hidden');
+  }
+
+  render(state) {
+    if (
+      state.phase !== 'STAGE_CLEAR' &&
+      state.phase !== 'CORONATION' &&
+      state.phase !== 'DEFEAT'
+    ) {
+      this.hide();
+      return;
+    }
+
+    this.show();
+    if (state.phase === 'STAGE_CLEAR') {
+      this.renderStageClear(state);
+    } else if (state.phase === 'CORONATION') {
+      this.renderCoronation(state);
+    } else {
+      this.renderDefeat(state);
+    }
+  }
+
+  renderStandingsCards(standings, highlightWinner = false) {
+    return `
+      <div class="standings-grid">
+        ${standings
+          .map(
+            ({ leader, aura, score }, idx) => `
+          <div class="standing-box ${highlightWinner && idx === 0 ? 'winner' : ''}">
+            <div class="standing-rank">#${idx + 1} ${idx === 0 ? '· LEADING' : ''}</div>
+            <div class="standing-name" style="color:${idx === 0 ? 'var(--cream)' : 'var(--cream-soft)'}">
+              ${leader.name}
+            </div>
+            <div class="standing-score">${score.total} <span style="font-size:11px; color:var(--cream-muted);">CHA</span></div>
+            <div class="standing-breakdown">
+              Combat ${score.combat} · Rescues ${score.rescues}<br/>
+              Shrines ${score.objectives} · Squad ${score.leadership}
+            </div>
+            <div style="font-size:10.5px; color:${aura.color}; margin-top:5px;">${aura.name}</div>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+    `;
+  }
+
+  renderStageClear(state) {
+    const b = state.battle;
+    const nextStage = STAGES[state.stageIndex + 1];
+    const standings = this.store.getCandidateStandings();
+
+    this.elEyebrow.textContent = `STAGE ${b.stage.index + 1} OF ${STAGES.length} CLEARED`;
+    this.elTitle.textContent = `Victory — ${b.stage.title}`;
+    this.elSubtitle.textContent = `Completed in ${b.turn} turn(s)${
+      b.isOvertime ? ' (Ashfall Overtime triggered)' : ' (Swift Victory bonus awarded!)'
+    }. Resting villagers recover before the next march.`;
+
+    const casualtyHtml =
+      b.stageCasualties.length === 0
+        ? '<span style="color:#82E8C3;">Zero casualties! Every deployed villager stood unbroken.</span>'
+        : b.stageCasualties
+            .map((c) => `${c.name} (${c.severity})`)
+            .join(' · ');
+
+    this.elBody.innerHTML = `
+      ${this.renderStandingsCards(standings, true)}
+      <div class="coronation-hero" style="padding:13px 16px;">
+        <div class="coronation-kicker">Stage Report &amp; Next Trial</div>
+        <div style="margin-top:6px; font-size:12.5px; color:var(--cream-soft);">
+          <strong>Casualties:</strong> ${casualtyHtml}
+        </div>
+        <div style="margin-top:6px; font-size:12.5px; color:var(--cream-soft);">
+          <strong>Up Next — Stage ${nextStage.index + 1}: ${nextStage.title}:</strong> ${nextStage.briefing}
+        </div>
+      </div>
+    `;
+
+    this.elNote.className = 'validation-msg ok';
+    this.elNote.textContent = `Deploying ${nextStage.deployCount} villagers (${nextStage.objectiveText}).`;
+
+    this.elActions.innerHTML = '';
+    const btnNext = document.createElement('button');
+    btnNext.className = 'primary-btn large';
+    btnNext.textContent = `Advance to Stage ${nextStage.index + 1}: ${nextStage.title}`;
+    btnNext.addEventListener('click', () => this.onNextStage(state.stageIndex + 1));
+    this.elActions.appendChild(btnNext);
+  }
+
+  renderCoronation(state) {
+    const standings = this.store.getCandidateStandings();
+    const champion = standings[0];
+    const fallenCount = state.roster.filter((v) => v.status === 'FALLEN').length;
+    const injuredCount = state.roster.filter((v) => v.status === 'INJURED').length;
+
+    let villageFate = '';
+    if (fallenCount === 0 && injuredCount <= 2) {
+      villageFate =
+        'All sixteen villagers return to the hearthfires alive. Songs of the Unbroken Sixteen echo across the caldera for generations.';
+    } else if (fallenCount === 0) {
+      villageFate = `Though ${injuredCount} villagers bear scars from the ash, not a single soul of Desa Kora was lost. The village heals together in quiet pride.`;
+    } else if (fallenCount <= 2) {
+      villageFate = `Desa Kora endures, though ${fallenCount} fallen villager(s) are carved into the shrine basalt. Their sacrifice anchors the new chieftain's oath.`;
+    } else {
+      villageFate = `Victory came at a steep cost — ${fallenCount} villagers fell to the embers. The ash crown rests heavy as the survivors swear to rebuild from memory.`;
+    }
+
+    this.elEyebrow.textContent = 'TRIBUNAL OF ASHES · CHIEFTAIN CORONATION';
+    this.elTitle.textContent = `${champion.leader.name} — ${champion.aura.coronationTitle}`;
+    this.elSubtitle.textContent = `Desa Kora’s three trials are complete. By popular devotion and battlefield deeds, the village crowns its new Chieftain.`;
+
+    const honorRoll = state.roster
+      .map((v) => {
+        const clsName = CLASSES[v.classId]?.name || 'Villager';
+        const statusCls = v.status.toLowerCase();
+        return `
+          <div class="honor-item ${statusCls}">
+            <div class="honor-name">${v.name}${v.isLeader ? ' ★' : ''}</div>
+            <div class="honor-sub">${clsName} · ${v.status}</div>
+            <div class="honor-sub">Kills ${v.kills} · Rescues ${v.rescues}</div>
+          </div>
+        `;
+      })
+      .join('');
+
+    this.elBody.innerHTML = `
+      <div class="coronation-hero">
+        <div class="coronation-kicker">The Fate of Desa Kora · ${champion.score.total} Total Charisma</div>
+        <h3 class="coronation-winner-name">${champion.leader.name} Ascends</h3>
+        <p class="coronation-narrative">${champion.aura.endingSummary}</p>
+        <p class="coronation-narrative" style="margin-top:8px; color:var(--gold-bright);">${villageFate}</p>
+      </div>
+
+      <div>
+        <div class="panel-header compact">
+          <h3 class="panel-title">Final Candidate Standings</h3>
+          <span class="mono-tag">4 Candidates</span>
+        </div>
+        ${this.renderStandingsCards(standings, true)}
+      </div>
+
+      <div>
+        <div class="panel-header compact">
+          <h3 class="panel-title">Honor Roll of the Sixteen Villagers</h3>
+          <span class="mono-tag">${16 - fallenCount}/16 Survived · ${fallenCount} Fallen</span>
+        </div>
+        <div class="honor-roll-grid">${honorRoll}</div>
+      </div>
+    `;
+
+    this.elNote.className = 'validation-msg ok';
+    this.elNote.textContent = 'Thank you for playing Tribunal of Ashes (Fire Emblem Turbo)!';
+
+    this.elActions.innerHTML = '';
+    const btnRestart = document.createElement('button');
+    btnRestart.className = 'primary-btn large';
+    btnRestart.textContent = 'New Campaign · Redraft All 16 Villagers';
+    btnRestart.addEventListener('click', () => this.onNewCampaign());
+    this.elActions.appendChild(btnRestart);
+  }
+
+  renderDefeat(state) {
+    const b = state.battle;
+    const standings = this.store.getCandidateStandings();
+
+    this.elEyebrow.textContent = `STAGE ${b.stage.index + 1} · DEFEAT`;
+    this.elTitle.textContent = 'The Ash Consumes the Line';
+    this.elSubtitle.textContent =
+      'All Candidate Leaders fell or retreated from the battlefield. Regroup and strike again.';
+
+    this.elBody.innerHTML = `
+      ${this.renderStandingsCards(standings, false)}
+    `;
+
+    this.elNote.className = 'validation-msg warn';
+    this.elNote.textContent = 'Tip: Keep units inside Candidate Leader auras (+ATK, +DEF, +MOV, -CD) and claim High Ground.';
+
+    this.elActions.innerHTML = '';
+    const btnRetry = document.createElement('button');
+    btnRetry.className = 'primary-btn large';
+    btnRetry.textContent = `Retry Stage ${b.stage.index + 1}: ${b.stage.title}`;
+    btnRetry.addEventListener('click', () => this.onRetryStage(state.stageIndex));
+
+    const btnReset = document.createElement('button');
+    btnReset.className = 'ctrl-btn';
+    btnReset.textContent = 'Redraft Campaign';
+    btnReset.addEventListener('click', () => this.onNewCampaign());
+
+    this.elActions.appendChild(btnReset);
+    this.elActions.appendChild(btnRetry);
+  }
+}
+
+  // ---- js/main.js ----
+// ============================================================================
+// Main Entrypoint — Wires Store, Tactical Engine, Canvas Renderer & UI Modals
+// ============================================================================
+
+
+
+
+
+
+
+function bootstrap() {
+  const canvas = document.getElementById('tactical-canvas');
+  const renderer = new CanvasRenderer(canvas, gameStore);
+
+  let hud = null;
+  const uiHooks = {
+    showPhaseBanner: (sub, title, variant) => {
+      if (hud) hud.showPhaseBanner(sub, title, variant);
+    }
+  };
+
+  const engine = new TacticalEngine(gameStore, renderer, uiHooks);
+  hud = new HudController(gameStore, engine);
+
+  const launchStage = (stageIdx) => {
+    gameStore.startStage(stageIdx);
+    renderer.handleResize();
+    const b = gameStore.getState().battle;
+    if (b) {
+      hud.showPhaseBanner(
+        `STAGE ${b.stage.index + 1} · TURN 1 / ${b.turnLimit}`,
+        b.stage.title.toUpperCase(),
+        'player'
+      );
+    }
+  };
+
+  const retryStage = (stageIdx) => {
+    // Restore injured leaders to READY for a clean stage retry
+    const state = gameStore.getState();
+    for (const v of state.roster) {
+      if (v.isLeader && v.status !== 'READY') v.status = 'READY';
+    }
+    launchStage(stageIdx);
+  };
+
+  const draftModal = new DraftModalController(gameStore, launchStage);
+  const outcomeModal = new OutcomeModalController(
+    gameStore,
+    launchStage,
+    retryStage,
+    () => gameStore.resetCampaign()
+  );
+
+  // Reactive UI render loop on every state update
+  const syncUI = (state) => {
+    hud.render(state);
+    draftModal.render(state);
+    outcomeModal.render(state);
+  };
+
+  gameStore.subscribe(syncUI);
+  syncUI(gameStore.getState());
+  requestAnimationFrame(() => renderer.handleResize());
+  renderer.start();
+
+  // ---- Canvas Pointer Controls ----
+
+  canvas.addEventListener('mousemove', (ev) => {
+    const { x, y } = renderer.screenToTile(ev.clientX, ev.clientY);
+    engine.handleTileHover(x, y);
+  });
+
+  canvas.addEventListener('mouseleave', () => {
+    engine.handleTileHover(-1, -1);
+  });
+
+  canvas.addEventListener('click', (ev) => {
+    const { x, y } = renderer.screenToTile(ev.clientX, ev.clientY);
+    engine.handleTileClick(x, y);
+  });
+
+  canvas.addEventListener('contextmenu', (ev) => {
+    ev.preventDefault();
+    engine.clearSelection();
+  });
+
+  // ---- Keyboard Tactical Shortcuts ----
+
+  window.addEventListener('keydown', (ev) => {
+    const state = gameStore.getState();
+    if (state.phase !== 'BATTLE') return;
+    if (ev.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(ev.target.tagName)) return;
+
+    const key = ev.key.toLowerCase();
+    if (key === 'escape') {
+      ev.preventDefault();
+      engine.clearSelection();
+    } else if (key === ' ') {
+      ev.preventDefault();
+      engine.endPlayerPhase();
+    } else if (key === 's') {
+      ev.preventDefault();
+      engine.toggleSkillArmed();
+    } else if (key === 'w') {
+      ev.preventDefault();
+      engine.waitSelectedUnit();
+    } else if (key === 'a') {
+      ev.preventDefault();
+      gameStore.toggleShowAuras();
+    } else if (key === '1') {
+      if (state.settings.speed !== 1) gameStore.toggleSpeed();
+    } else if (key === '2') {
+      if (state.settings.speed !== 2) gameStore.toggleSpeed();
+    } else if (key === 'tab') {
+      ev.preventDefault();
+      const b = state.battle;
+      if (!b || b.turnPhase !== 'PLAYER') return;
+      const readyUnits = b.units.filter((u) => u.alive && u.team === 'player' && !u.acted);
+      if (readyUnits.length === 0) return;
+      const curIdx = readyUnits.findIndex((u) => u.id === b.selectedUnitId);
+      const next = readyUnits[(curIdx + 1) % readyUnits.length];
+      engine.selectUnit(next.id);
+    }
+  });
+}
+
+window.addEventListener('DOMContentLoaded', bootstrap);
+})();
+</script>
+</body>
+</html>

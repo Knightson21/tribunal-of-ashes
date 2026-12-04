@@ -1,0 +1,31 @@
+============================================================
+  TRIBUNAL OF ASHES (Fire Emblem Turbo) — WINDOWS OFFLINE
+============================================================
+
+CARA BERMAIN OFFLINE DI WINDOWS (100% Tanpa Internet & Tanpa Install):
+
+1. CARA PALING MUDAH (Tampilan Jendela Game Mandiri):
+   - Ekstrak semua file ke satu folder di PC Windows Anda.
+   - Klik ganda file: PLAY_OFFLINE.bat
+   - Game otomatis terbuka dalam jendela desktop bersih (tanpa tab browser)
+     menggunakan Microsoft Edge / Chrome bawaan Windows.
+
+2. CARA ALTERNATIF (Langsung File Tunggal):
+   - Klik ganda langsung file: Tribunal-of-Ashes-Offline.html
+   - Bisa dijalankan di Microsoft Edge, Chrome, Firefox, atau Brave secara offline.
+
+FITUR AUTO-SAVE OFFLINE:
+- Progres 16 warga, pilihan kelas, skor Charisma 4 Kandidat, dan turn battle
+  otomatis tersimpan secara lokal di PC Anda (localStorage).
+- Untuk memulai campaign baru dari awal, klik "Roster" -> "New Run".
+
+KONTROL CEPAT:
+- Klik Kiri  : Pilih unit / pindah / serang / heal
+- Klik Kanan : Batalkan pilihan / Undo langkah
+- Tombol S   : Aktifkan Skill Kelas
+- Tombol W   : Wait (selesaikan aksi unit)
+- Tombol Tab : Pindah cepat ke unit yang belum bergerak
+- Spasi      : End Turn (akhiri giliran)
+- Tombol 1/2 : Kecepatan animasi 1x / 2x
+- Tombol A   : Tampilkan / sembunyikan Aura Kandidat
+============================================================
